@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a2e">
+    <meta name="description" content="Read the latest from The Real Ground newsroom.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="News story — The Real Ground">
+    <meta property="og:description" content="Read the latest from The Real Ground newsroom.">
+    <meta property="og:url" content="">
+    <title>News story — The Real Ground</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="story.css">
+    <script type="module" src="src/story.js"></script>
+  </head>
+  <body class="story-page">
+    <div class="topline">
+      <div class="wrap topline-inner">
+        <span>THE REAL GROUND · INDIA</span>
+        <div class="topline-links">
+          <a href="index.html#latest" data-i18n="story.back">Back to latest news</a>
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Telugu" aria-pressed="false">తెలుగు</button>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap masthead">
+        <a class="brand" href="index.html" aria-label="The Real Ground home" data-i18n-aria="ui.home"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground Info Media"></a>
+        <a class="button button-outline" href="index.html#latest" data-i18n="story.back">Back to latest news</a>
+      </div>
+    </header>
+    <main class="story-main wrap">
+      <article id="story-article" class="published-story" aria-live="polite">
+        <p class="content-status" data-i18n="story.loading">Loading story…</p>
+      </article>
+    </main>
+    <footer class="site-footer story-footer">
+      <div class="wrap footer-bottom"><span>© <span id="copyright-year"></span> The Real Ground Info Media</span><span data-i18n="footer.tagline">Independent journalism. Rooted in community.</span></div>
+    </footer>
+  </body>
+</html>

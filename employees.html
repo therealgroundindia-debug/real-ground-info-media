@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a2e">
+    <meta name="description" content="Private employee ID tracker for The Real Ground.">
+    <title>Employee ID Tracker — The Real Ground</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="employees.css">
+    <script type="module" src="src/employees.js"></script>
+  </head>
+  <body class="employee-page">
+    <header class="employee-header">
+      <a href="index.html" class="brand"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground"></a>
+      <a class="button button-outline" href="index.html">Public website <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="employee-main">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> Private staff area</p>
+      <h1>Employee ID Tracker</h1>
+      <p class="employee-lede">Employees can access only their own record. HR and authorized administrators can manage the roster.</p>
+      <p class="employee-notice" id="employee-notice" role="status" hidden></p>
+
+      <section class="employee-login" id="employee-login">
+        <h2>Employee sign in</h2>
+        <p>Use the verified work email HR added to your employee record. Accounts are issued by HR.</p>
+        <form id="employee-login-form">
+          <label>Work email <input name="email" type="email" autocomplete="username" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-dark" type="submit">Sign in</button>
+        </form>
+        <p class="employee-status" id="employee-login-status" role="status"></p>
+      </section>
+
+      <section class="employee-dashboard" id="employee-dashboard" hidden>
+        <div class="employee-toolbar">
+          <p>Signed in as <strong id="employee-email"></strong></p>
+          <button class="button button-outline" type="button" id="employee-sign-out">Sign out</button>
+        </div>
+        <p class="employee-status" id="employee-status" role="status"></p>
+
+        <section class="employee-own-record" id="employee-own-record" hidden aria-labelledby="own-record-title">
+          <h2 id="own-record-title">Your employee record</h2>
+          <div id="own-record-content"></div>
+        </section>
+
+        <section class="hr-dashboard" id="hr-dashboard" hidden aria-labelledby="hr-title">
+          <div class="hr-heading">
+            <div><h2 id="hr-title">HR roster</h2><p>Only HR/admin accounts can see or change this list.</p></div>
+            <button class="button button-outline" type="button" id="refresh-employees">Refresh roster</button>
+          </div>
+          <form id="employee-record-form" class="employee-record-form">
+            <input type="hidden" name="id">
+            <div class="employee-form-grid">
+              <label>Serial number <input name="serial_no" required maxlength="40"></label>
+              <label>Employee name <input name="full_name" required maxlength="160"></label>
+              <label>Designation <input name="designation" maxlength="160"></label>
+              <label>Verified work email <input name="work_email" type="email" maxlength="254"></label>
+              <label>Blood group <input name="blood_group" maxlength="20"></label>
+              <label>Emergency contact <input name="emergency_contact" maxlength="120"></label>
+              <label class="employee-active-label"><input name="is_active" type="checkbox" checked> Active employee</label>
+            </div>
+            <p class="field-help">Add a unique verified work email. The employee must sign in with that email to claim their own record. Never enter an employee password here.</p>
+            <div class="employee-form-actions">
+              <button class="button button-dark" type="submit">Save employee</button>
+              <button class="button button-outline" type="button" id="new-employee">New record</button>
+              <button class="button button-danger" type="button" id="delete-employee" hidden>Delete record</button>
+            </div>
+          </form>
+          <div class="employee-roster" id="employee-roster" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

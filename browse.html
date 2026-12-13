@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a2e">
+    <meta name="description" content="Search and browse published reporting from The Real Ground.">
+    <title>News archive — The Real Ground</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="browse.css">
+    <script type="module" src="src/browse.js"></script>
+  </head>
+  <body>
+    <div class="topline">
+      <div class="wrap topline-inner">
+        <span>THE REAL GROUND · INDIA</span>
+        <div class="topline-links">
+          <a href="index.html#latest" data-i18n="story.back">Back to latest news</a>
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Telugu" aria-pressed="false">తెలుగు</button>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="wrap masthead">
+        <a class="brand" href="index.html" aria-label="The Real Ground home" data-i18n-aria="ui.home"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground Info Media"></a>
+        <a class="button button-outline" href="index.html#latest" data-i18n="story.back">Back to latest news</a>
+      </div>
+    </header>
+    <main class="wrap browse-main">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="portal.eyebrow">Explore the newsroom</span></p>
+      <h1 data-i18n="portal.browseTitle">Explore the latest news</h1>
+      <form class="portal-filters browse-filters" id="browse-form">
+        <label><span data-i18n="portal.search">Search stories</span><input id="browse-query" name="q" type="search"></label>
+        <label><span data-i18n="portal.category">Category</span><select id="browse-category" name="category"><option value="" data-i18n="portal.allCategories">All categories</option></select></label>
+        <label><span data-i18n="portal.state">State</span><select id="browse-state" name="state"><option value="" data-i18n="portal.stateAll">Andhra Pradesh &amp; Telangana</option><option value="AP" data-i18n="portal.andhra">Andhra Pradesh</option><option value="TG" data-i18n="portal.telangana">Telangana</option></select></label>
+        <label><span data-i18n="portal.district">District</span><input id="browse-district" name="district" type="search" placeholder="Enter district name" data-i18n-placeholder="portal.districtPlaceholder"></label>
+        <label><span data-i18n="portal.from">From</span><input id="browse-from" name="from" type="date"></label>
+        <label><span data-i18n="portal.to">To</span><input id="browse-to" name="to" type="date"></label>
+        <button class="button button-dark" type="submit" data-i18n="portal.searchButton">Search news</button>
+      </form>
+      <p class="browse-status" id="browse-status" role="status" aria-live="polite"></p>
+      <section class="live-story-grid browse-grid" id="browse-results" aria-live="polite">
+        <p class="content-status">Loading published stories…</p>
+      </section>
+      <nav class="browse-pagination" id="browse-pagination" aria-label="Search result pages"></nav>
+    </main>
+    <footer class="site-footer browse-footer">
+      <div class="wrap footer-bottom"><span>© <span id="copyright-year"></span> The Real Ground Info Media</span><span data-i18n="footer.tagline">Independent journalism. Rooted in community.</span></div>
+    </footer>
+  </body>
+</html>

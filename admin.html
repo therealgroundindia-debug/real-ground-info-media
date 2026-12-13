@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a2e">
+    <title>Newsroom CMS — The Real Ground</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="src/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a href="index.html" class="brand"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground"></a>
+      <a class="button button-outline" href="index.html">View website <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="admin-main">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> Newsroom</p>
+      <h1>Content desk</h1>
+      <p class="admin-lede">Publish English and Telugu news stories and direct YouTube video links.</p>
+
+      <div class="admin-notice" id="config-notice" role="status" hidden></div>
+      <section class="login-panel" id="login-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Editor sign in</h2>
+        <p>Only newsroom accounts promoted to editor or admin can publish.</p>
+        <form id="login-form">
+          <label>Email <input type="email" name="email" autocomplete="username" required></label>
+          <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="button button-dark" type="submit">Sign in</button>
+        </form>
+        <p class="admin-status" id="login-status" role="status"></p>
+      </section>
+
+      <section class="cms-panel" id="cms-panel" hidden>
+        <div class="cms-toolbar">
+          <p>Signed in as <strong id="editor-email"></strong></p>
+          <button class="button button-outline" type="button" id="sign-out">Sign out</button>
+        </div>
+        <p class="admin-status" id="cms-status" role="status"></p>
+        <div class="cms-layout">
+          <div class="content-list">
+            <div class="list-heading">
+              <h2>Newsroom content</h2>
+              <button type="button" class="small-button" id="refresh-content">Refresh</button>
+            </div>
+            <div id="content-list"></div>
+          </div>
+          <div class="editor-panel">
+            <div class="editor-tabs" role="tablist" aria-label="Content type">
+              <button type="button" role="tab" id="article-tab" aria-selected="true">News story</button>
+              <button type="button" role="tab" id="video-tab" aria-selected="false">YouTube video</button>
+            </div>
+
+            <form id="article-form" class="content-form">
+              <input type="hidden" name="id">
+              <label>URL slug <input name="slug" required maxlength="120" placeholder="community-update"></label>
+              <div class="bilingual-fields">
+                <label>Category
+                  <select name="category_slug">
+                    <option value="news">News / వార్తలు</option>
+                    <option value="politics-ap">Andhra Pradesh Politics / ఆంధ్రప్రదేశ్ రాజకీయాలు</option>
+                    <option value="politics-telangana">Telangana Politics / తెలంగాణ రాజకీయాలు</option>
+                    <option value="politics-national">National Politics / జాతీయ రాజకీయాలు</option>
+                    <option value="local-andhra">Andhra Pradesh / ఆంధ్రప్రదేశ్</option>
+                    <option value="business">Business / వ్యాపారం</option>
+                    <option value="sports">Sports / క్రీడలు</option>
+                    <option value="cinema">Cinema &amp; Entertainment / సినిమా, వినోదం</option>
+                    <option value="education">Education / విద్య</option>
+                    <option value="health">Health / ఆరోగ్యం</option>
+                    <option value="crime-law">Crime &amp; Law / నేరాలు, చట్టం</option>
+                    <option value="weather">Weather / వాతావరణం</option>
+                    <option value="technology">Technology / సాంకేతికత</option>
+                    <option value="lifestyle">Lifestyle / జీవనశైలి</option>
+                    <option value="opinion">Opinion / అభిప్రాయాలు</option>
+                    <option value="national">National / జాతీయ వార్తలు</option>
+                    <option value="international">International / అంతర్జాతీయ వార్తలు</option>
+                  </select>
+                </label>
+                <label>Headline (English) <input name="title_en" maxlength="180"></label>
+                <label>శీర్షిక (తెలుగు) <input name="title_te" maxlength="180"></label>
+                <label>Subheadline (English) <input name="subheadline_en" maxlength="240"></label>
+                <label>ఉపశీర్షిక (తెలుగు) <input name="subheadline_te" maxlength="240"></label>
+                <label>Summary (English) <textarea name="excerpt_en" rows="3" maxlength="400"></textarea></label>
+                <label>సారాంశం (తెలుగు) <textarea name="excerpt_te" rows="3" maxlength="400"></textarea></label>
+                <label>Story (English) <textarea name="body_en" rows="8"></textarea></label>
+                <label>కథనం (తెలుగు) <textarea name="body_te" rows="8"></textarea></label>
+                <label>Author (English) <input name="author_name_en" maxlength="100" value="The Real Ground"></label>
+                <label>రచయిత (తెలుగు) <input name="author_name_te" maxlength="100" value="ది రియల్ గ్రౌండ్"></label>
+              </div>
+              <div class="bilingual-fields">
+                <label>District (English) <input name="district_en" maxlength="100"></label>
+                <label>జిల్లా (తెలుగు) <input name="district_te" maxlength="100"></label>
+              </div>
+              <label>State
+                <select name="state_code"><option value="AP">Andhra Pradesh</option><option value="TG">Telangana</option></select>
+              </label>
+              <label>Featured image URL <input name="featured_image_url" type="url" placeholder="https://"></label>
+              <label>YouTube video URL <input name="video_url" type="url" placeholder="https://youtu.be/VIDEO_ID"></label>
+              <label>Gallery image URLs <textarea name="gallery_urls" rows="3" placeholder="One HTTPS image URL per line"></textarea></label>
+              <label>Tags <input name="tags" placeholder="education, local-news"></label>
+              <div class="bilingual-fields">
+                <label>SEO title (English) <input name="seo_title_en" maxlength="180"></label>
+                <label>SEO title (తెలుగు) <input name="seo_title_te" maxlength="180"></label>
+                <label>SEO description (English) <textarea name="seo_description_en" rows="2" maxlength="300"></textarea></label>
+                <label>SEO description (తెలుగు) <textarea name="seo_description_te" rows="2" maxlength="300"></textarea></label>
+              </div>
+              <div class="bilingual-fields">
+                <label>Priority (lower appears first) <input name="priority" type="number" min="0" max="10000" value="100"></label>
+                <label class="checkbox-label"><input name="is_featured" type="checkbox"> Feature on homepage</label>
+                <label class="checkbox-label"><input name="is_breaking" type="checkbox"> Mark as breaking news</label>
+              </div>
+              <label>Publication status
+                <select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
+              </label>
+              <div class="form-actions">
+                <button class="button button-dark" type="submit">Save story</button>
+                <button class="button button-outline" type="button" data-reset-form>New story</button>
+                <button class="button button-danger" type="button" data-delete-current hidden>Delete</button>
+              </div>
+            </form>
+
+            <form id="video-form" class="content-form" hidden>
+              <input type="hidden" name="id">
+              <label>YouTube video URL <input name="youtube_url" type="url" required placeholder="https://youtu.be/VIDEO_ID"></label>
+              <p class="field-help">Use a public YouTube watch, Shorts or youtu.be URL. Video buttons open the video directly on YouTube.</p>
+              <div class="bilingual-fields">
+                <label>Video title (English) <input name="title_en" required maxlength="180"></label>
+                <label>వీడియో శీర్షిక (తెలుగు) <input name="title_te" required maxlength="180"></label>
+                <label>Description (English) <textarea name="description_en" rows="4" maxlength="600"></textarea></label>
+                <label>వివరణ (తెలుగు) <textarea name="description_te" rows="4" maxlength="600"></textarea></label>
+              </div>
+              <label>Publication status
+                <select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
+              </label>
+              <div class="form-actions">
+                <button class="button button-dark" type="submit">Save video</button>
+                <button class="button button-outline" type="button" data-reset-form>New video</button>
+                <button class="button button-danger" type="button" data-delete-current hidden>Delete</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

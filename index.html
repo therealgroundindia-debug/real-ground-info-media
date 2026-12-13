@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3a2e">
+    <meta name="description" content="The Real Ground — independent, community-first journalism for the unrepresented.">
+    <title>The Real Ground — For the unrepresented</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topline">
+      <div class="wrap topline-inner">
+        <span id="edition-date">THE REAL GROUND · INDIA</span>
+        <div class="topline-links">
+          <a href="#epaper" data-i18n="top.epaper">Today’s e-paper</a>
+          <a href="#standards" data-i18n="top.standards">Our standards</a>
+          <button class="text-button" type="button" data-open-report><span data-i18n="top.tip">Send a tip</span> <span aria-hidden="true">↗</span></button>
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Telugu" aria-pressed="false">తెలుగు</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap masthead">
+        <a class="brand" href="#home" aria-label="The Real Ground home" data-i18n-aria="ui.home">
+          <img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground Info Media">
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation" data-i18n-aria="ui.menu">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#latest" data-i18n="nav.latest">Latest</a>
+          <a href="#investigations" data-i18n="nav.investigations">Investigations</a>
+          <a href="#community" data-i18n="nav.community">Community</a>
+          <a href="#videos" data-i18n="nav.videos">Videos</a>
+          <a href="#standards" data-i18n="nav.verify">How we verify</a>
+          <a class="nav-epaper" href="#epaper"><span data-i18n="nav.epaper">E-paper</span> <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="breaking-strip" id="breaking-strip" hidden aria-label="Breaking news">
+        <div class="wrap breaking-inner">
+          <strong data-i18n="portal.breaking">BREAKING</strong>
+          <div id="breaking-news-list" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="hero wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="hero.eyebrow">Independent. Local. Accountable.</span></p>
+          <h1 id="hero-title" data-i18n="hero.title">The stories that matter<br><em>start on the ground.</em></h1>
+          <p class="hero-intro" data-i18n="hero.intro">Journalism rooted in the communities it serves. We listen first, verify carefully and make room for voices too often left out.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#latest"><span data-i18n="hero.latest">Explore the latest</span> <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#epaper" data-i18n="hero.readEpaper">Read the e-paper</a>
+          </div>
+          <div class="hero-note"><span class="status-dot"></span> <span data-i18n="hero.note">Reporting with people, not just about them.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a community newspaper and the neighbourhood around it" role="img">
+          <div class="art-sun"></div>
+          <div class="art-horizon"></div>
+          <div class="art-block block-one"></div>
+          <div class="art-block block-two"></div>
+          <div class="art-block block-three"></div>
+          <div class="art-road"></div>
+          <div class="art-paper">
+            <span class="paper-kicker">THE REAL GROUND</span>
+            <span class="paper-line line-one"></span>
+            <span class="paper-line line-two"></span>
+            <span class="paper-image"></span>
+            <span class="paper-line line-three"></span>
+            <span class="paper-line line-four"></span>
+            <span class="paper-line line-five"></span>
+          </div>
+          <span class="art-caption" data-i18n="hero.caption">A closer look at the places we call home.</span>
+        </div>
+      </section>
+
+      <section class="portal-discovery section-pad" aria-labelledby="discovery-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="portal.eyebrow">Explore the newsroom</span></p>
+              <h2 id="discovery-title" data-i18n="portal.title">News from your ground</h2>
+            </div>
+          </div>
+          <nav class="category-links" id="category-links" aria-label="News categories">
+            <p class="content-status" data-i18n="portal.categoriesLoading">Loading categories…</p>
+          </nav>
+          <form class="portal-filters" action="browse.html">
+            <label><span data-i18n="portal.search">Search stories</span><input id="story-search" name="q" type="search" placeholder="Search headlines and reports" data-i18n-placeholder="portal.searchPlaceholder"></label>
+            <label><span data-i18n="portal.category">Category</span><select id="category-filter" name="category"><option value="" data-i18n="portal.allCategories">All categories</option></select></label>
+            <label><span data-i18n="portal.state">State</span><select name="state"><option value="" data-i18n="portal.stateAll">Andhra Pradesh &amp; Telangana</option><option value="AP" data-i18n="portal.andhra">Andhra Pradesh</option><option value="TG" data-i18n="portal.telangana">Telangana</option></select></label>
+            <label><span data-i18n="portal.district">District</span><input name="district" type="search" placeholder="Enter district name" data-i18n-placeholder="portal.districtPlaceholder"></label>
+            <label><span data-i18n="portal.from">From</span><input name="from" type="date"></label>
+            <label><span data-i18n="portal.to">To</span><input name="to" type="date"></label>
+            <button class="button button-dark" type="submit" data-i18n="portal.searchButton">Search news</button>
+          </form>
+          <aside class="weather-panel" aria-labelledby="weather-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="weather.eyebrow">Local conditions</span></p>
+              <h3 id="weather-title" data-i18n="weather.title">District weather</h3>
+            </div>
+            <form id="weather-form" class="weather-form">
+              <label><span data-i18n="portal.district">District</span><input id="weather-location" name="location" required maxlength="100" placeholder="Enter district name" data-i18n-placeholder="portal.districtPlaceholder"></label>
+              <label><span data-i18n="portal.state">State</span><select id="weather-state" name="state"><option value="AP" data-i18n="portal.andhra">Andhra Pradesh</option><option value="TG" data-i18n="portal.telangana">Telangana</option></select></label>
+              <button class="button button-outline" type="submit" data-i18n="weather.check">Check weather</button>
+            </form>
+            <p class="weather-result" id="weather-result" role="status" aria-live="polite" data-i18n="weather.prompt">Enter a district or city to see current conditions.</p>
+            <a class="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Weather data: Open-Meteo</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="latest-section section-pad" id="featured" aria-labelledby="latest-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="news.eyebrow">From the newsroom</span></p>
+              <h2 id="latest-title" data-i18n="portal.featuredTitle">Featured reporting</h2>
+            </div>
+            <a class="read-link" href="browse.html?sort=featured" data-i18n="portal.viewAll">View all stories →</a>
+          </div>
+          <div class="live-story-grid featured-story-grid" id="featured-story-grid" aria-live="polite">
+            <p class="content-status" data-i18n="news.loading">Loading published stories…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-news-section section-pad" id="latest" aria-labelledby="live-news-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="news.eyebrow">From the newsroom</span></p>
+              <h2 id="live-news-title" data-i18n="news.liveTitle">Latest news</h2>
+            </div>
+          </div>
+          <p class="live-section-intro" data-i18n="news.liveIntro">Reporting from our newsroom and the communities we serve.</p>
+          <div class="live-story-grid" id="live-story-grid" aria-live="polite">
+            <p class="content-status" data-i18n="news.loading">Loading published stories…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="trending-section section-pad" id="trending" aria-labelledby="trending-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="portal.trendingEyebrow">Reader interest</span></p>
+              <h2 id="trending-title" data-i18n="portal.trendingTitle">Most read</h2>
+            </div>
+          </div>
+          <div class="live-story-grid" id="trending-story-grid" aria-live="polite">
+            <p class="content-status" data-i18n="news.loading">Loading published stories…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="video-section section-pad" id="videos" aria-labelledby="videos-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="video.eyebrow">Watch</span></p>
+              <h2 id="videos-title" data-i18n="video.title">Stories in motion</h2>
+            </div>
+          </div>
+          <p class="live-section-intro" data-i18n="video.intro">Watch our reports on YouTube. Select a video to open it directly on YouTube.</p>
+          <div class="video-grid" id="video-grid" aria-live="polite">
+            <p class="content-status" data-i18n="video.loading">Loading published videos…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="epaper-section section-pad" id="epaper" aria-labelledby="epaper-title">
+        <div class="wrap epaper-layout">
+          <div class="epaper-intro">
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-rule"></span> <span data-i18n="epaper.eyebrow">The Real Ground · Digital edition</span></p>
+            <h2 id="epaper-title" data-i18n="epaper.title">The day’s stories,<br><em>in one place.</em></h2>
+            <p data-i18n="epaper.intro">Settle in with our sample e-paper edition. Turn through the pages, then print or save a copy as PDF.</p>
+            <div class="edition-details">
+              <span class="edition-badge" data-i18n="epaper.sample">SAMPLE EDITION</span>
+              <span data-i18n="epaper.issue">Issue 01 · 12 December 2026</span>
+            </div>
+            <div class="edition-actions">
+              <button class="button button-cream" type="button" id="print-edition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"></path><path d="M17 11h.01"></path></svg> <span data-i18n="epaper.print">Print / save PDF</span></button>
+              <button class="button button-light-outline" type="button" id="show-archive" aria-expanded="false"><span data-i18n="epaper.archive">Past editions</span> <span aria-hidden="true">＋</span></button>
+            </div>
+            <div class="edition-archive" id="edition-archive" hidden>
+              <p data-i18n="epaper.archiveEmpty">More editions will appear here when they are published.</p>
+            </div>
+          </div>
+          <div class="paper-viewer" aria-label="Sample e-paper reader" data-i18n-aria="epaper.reader">
+            <div class="viewer-toolbar">
+              <span><span class="viewer-dot"></span> <span data-i18n="epaper.reader">READING ROOM</span></span>
+              <span id="page-counter">PAGE 1 OF 4</span>
+            </div>
+            <article class="edition-paper" id="edition-paper" aria-live="polite">
+              <div class="edition-masthead">
+                <img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground Info Media">
+                <span>ISSUE 01 <i>·</i> 12 DECEMBER 2026</span>
+              </div>
+              <div class="edition-content" id="edition-content"></div>
+              <div class="edition-footer"><span>FOR THE UNREPRESENTED.</span><span id="paper-page-number">01</span></div>
+            </article>
+            <div class="print-editions" id="print-editions" aria-hidden="true"></div>
+            <div class="viewer-controls">
+              <button type="button" id="previous-page" aria-label="Previous page">← <span data-i18n="epaper.previous">Previous</span></button>
+              <div class="page-dots" id="page-dots" aria-label="Choose e-paper page"></div>
+              <button type="button" id="next-page" aria-label="Next page"><span data-i18n="epaper.next">Next</span> →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="community-section section-pad" id="community" aria-labelledby="community-title">
+        <div class="wrap community-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="community.eyebrow">Our reporters · Your community</span></p>
+            <h2 id="community-title" data-i18n="community.title">Journalism is stronger<br>when more people are heard.</h2>
+          </div>
+          <div class="community-copy">
+            <p data-i18n="community.intro">We work with local reporters and community contributors to surface the questions that deserve a closer look. Every submission is reviewed before it is considered for publication.</p>
+            <button class="button button-dark" type="button" data-open-report><span data-i18n="community.tip">Share a story tip</span> <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="wrap principles" id="standards">
+          <div class="principle"><span>01</span><h3 data-i18n="standard.listen">Listen</h3><p data-i18n="standard.listenText">Start with the people closest to the story.</p></div>
+          <div class="principle"><span>02</span><h3 data-i18n="standard.verify">Verify</h3><p data-i18n="standard.verifyText">Check sources, location, timing and context.</p></div>
+          <div class="principle"><span>03</span><h3 data-i18n="standard.clear">Be clear</h3><p data-i18n="standard.clearText">Show what we know and what we still need to learn.</p></div>
+          <div class="principle"><span>04</span><h3 data-i18n="standard.correct">Correct</h3><p data-i18n="standard.correctText">Take responsibility and make meaningful updates.</p></div>
+        </div>
+      </section>
+
+      <section class="investigations-section section-pad" id="investigations" aria-labelledby="investigations-title">
+        <div class="wrap investigations-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="investigation.eyebrow">Beyond the headline</span></p>
+            <h2 id="investigations-title" data-i18n="investigation.title">Questions worth<br><em>staying with.</em></h2>
+          </div>
+          <div class="investigation-note">
+            <p data-i18n="investigation.intro">Our investigations desk follows the paper trail, asks difficult questions and gives complex local issues the time they need.</p>
+            <span class="preview-tag" data-i18n="investigation.preview">DESK INTRODUCTION · PREVIEW</span>
+          </div>
+          <div class="investigation-card">
+            <span class="investigation-mark" aria-hidden="true">RG<span>—</span></span>
+            <div><p class="story-meta">THE INVESTIGATIONS DESK</p><h3 data-i18n="investigation.card">Accountability begins with a good question.</h3></div>
+            <a href="#standards" aria-label="Read about our reporting standards" data-i18n-aria="top.standards">→</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="wrap closing-inner">
+          <div><p class="eyebrow eyebrow-light">THE REAL GROUND</p><h2 data-i18n="cta.title">Have something we<br>should look into?</h2></div>
+          <button class="button button-cream" type="button" data-open-report><span data-i18n="community.tip">Send a story tip</span> <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <a class="brand brand-footer" href="#home" aria-label="The Real Ground home" data-i18n-aria="ui.home"><img src="assets/brand/RealGround_logo_reversed.svg" alt="The Real Ground Info Media"></a>
+        <div class="footer-column"><h2 data-i18n="footer.explore">EXPLORE</h2><a href="#latest" data-i18n="footer.latest">Latest stories</a><a href="#investigations" data-i18n="nav.investigations">Investigations</a><a href="#epaper" data-i18n="nav.epaper">E-paper</a><a href="#videos" data-i18n="nav.videos">Videos</a></div>
+        <div class="footer-column"><h2 data-i18n="footer.work">OUR WORK</h2><a href="#community" data-i18n="footer.community">Community reporting</a><a href="#standards" data-i18n="nav.verify">How we verify</a><a href="#standards" data-i18n="standard.correct">Corrections</a></div>
+        <div class="footer-column"><h2 data-i18n="footer.contact">GET IN TOUCH</h2><button class="footer-link" type="button" data-open-report data-i18n="top.tip">Send a story tip</button><a href="#home" data-i18n="footer.about">About The Real Ground</a><a href="#home" data-i18n="footer.privacy">Privacy &amp; terms</a></div>
+      </div>
+      <div class="wrap footer-bottom"><span>© <span id="copyright-year">2026</span> The Real Ground Info Media</span><span data-i18n="footer.tagline">Independent journalism. Rooted in community.</span><a class="admin-link" href="admin.html">Newsroom admin</a></div>
+    </footer>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="report-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close form" data-i18n-aria="report.close">×</button></form>
+      <p class="eyebrow"><span class="eyebrow-rule"></span> <span data-i18n="report.eyebrow">Community desk</span></p>
+      <h2 id="report-title" data-i18n="report.title">Tell us what’s happening.</h2>
+      <p class="dialog-intro" data-i18n="report.intro">Share the basics. Please don’t include anything you’re not comfortable sharing in this preview.</p>
+      <form id="report-form">
+        <label><span data-i18n="report.name">Your name</span> <span data-i18n="report.optional">(optional)</span><input name="name" autocomplete="name"></label>
+        <label><span data-i18n="report.location">Where is the story?</span> <input name="location" autocomplete="address-level2" required></label>
+        <label><span data-i18n="report.details">What should we know?</span> <textarea name="details" rows="4" required></textarea></label>
+        <p class="form-disclaimer" data-i18n="report.disclaimer">Preview only: this form does not send or store your information. Connect a secure newsroom submission service before publishing.</p>
+        <button class="button button-dark" type="submit"><span data-i18n="report.submit">Preview tip</span> <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </dialog>
+  </body>
+</html>

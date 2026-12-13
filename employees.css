@@ -1,0 +1,49 @@
+.employee-page { min-height: 100vh; background: #f6f3eb; }
+.employee-header { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; padding: 14px max(24px, calc((100% - 1220px) / 2)); border-bottom: 1px solid var(--line); background: var(--paper); }
+.employee-header .brand img { width: 215px; }
+.employee-main { width: min(1120px, calc(100% - 48px)); margin: 46px auto 80px; }
+.employee-main > h1 { margin: 0 0 8px; color: var(--green); font-size: clamp(38px, 5vw, 56px); letter-spacing: -.04em; }
+.employee-lede { max-width: 700px; margin-bottom: 25px; color: var(--muted); }
+.employee-login, .employee-dashboard { padding: 25px; border: 1px solid var(--line); background: var(--paper); }
+.employee-login { max-width: 520px; }
+.employee-login h2, .employee-own-record h2, .hr-dashboard h2 { margin: 0 0 10px; color: var(--green); font-family: var(--serif); font-size: 27px; }
+.employee-login > p, .hr-heading p { color: var(--muted); font-size: 12px; }
+.employee-login form { display: grid; gap: 15px; }
+.employee-login label, .employee-record-form label { display: grid; gap: 6px; color: var(--green); font-size: 11px; font-weight: 700; }
+.employee-login input, .employee-record-form input { width: 100%; padding: 10px 11px; border: 1px solid #c9c7bd; border-radius: 0; background: white; color: var(--ink); font-size: 13px; font-weight: 400; }
+.employee-login input:focus, .employee-record-form input:focus { outline: 2px solid #b84a0070; outline-offset: 1px; }
+.employee-status { min-height: 20px; margin: 10px 0 0; color: var(--green); font-size: 12px; }
+.employee-status[data-error="true"], .employee-notice[data-error="true"] { color: #9e2b1d; }
+.employee-notice { margin-bottom: 18px; padding: 14px 16px; border-left: 3px solid var(--orange); background: #fff2e5; color: #58300e; font-size: 12px; }
+.employee-toolbar, .hr-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.employee-toolbar { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.employee-toolbar p { margin: 0; color: var(--muted); font-size: 12px; }
+.employee-toolbar strong { color: var(--green); }
+.employee-own-record, .hr-dashboard { margin-top: 24px; }
+.employee-record-form { display: grid; gap: 13px; margin: 20px 0; padding: 17px; border: 1px solid var(--line); background: #fff; }
+.employee-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.employee-form-grid .employee-active-label { display: flex; align-items: center; gap: 9px; }
+.employee-form-grid .employee-active-label input { width: auto; margin: 0; }
+.employee-form-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.employee-record-card { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; margin: 12px 0; padding: 16px; border: 1px solid var(--line); background: #fff; }
+.employee-record-card img { width: 90px; height: 110px; object-fit: cover; background: #eee; }
+.employee-record-card h3 { margin: 0 0 8px; color: var(--green); font-family: var(--serif); font-size: 21px; }
+.employee-record-card p { margin: 3px 0; color: #55574f; font-size: 12px; overflow-wrap: anywhere; }
+.employee-record-card button { margin-top: 10px; padding: 6px 10px; border: 1px solid var(--line); background: transparent; color: var(--green); cursor: pointer; font-size: 11px; }
+.employee-record-card button:hover { border-color: var(--green); }
+.employee-notice[hidden], .employee-login[hidden], .employee-dashboard[hidden], .employee-own-record[hidden], .hr-dashboard[hidden], #delete-employee[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .employee-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .employee-header { padding-inline: 16px; }
+  .employee-header .brand img { width: 170px; }
+  .employee-header .button { min-height: 38px; padding: 7px 10px; font-size: 10px; }
+  .employee-main { width: calc(100% - 24px); margin-top: 30px; }
+  .employee-login, .employee-dashboard { padding: 16px; }
+  .employee-toolbar, .hr-heading { align-items: flex-start; flex-direction: column; }
+  .employee-form-grid { grid-template-columns: 1fr; }
+  .employee-record-card { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .employee-record-card img { width: 70px; height: 88px; }
+}
