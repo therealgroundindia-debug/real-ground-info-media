@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2100" viewBox="0 0 1200 2100" role="img" aria-labelledby="title description">
+  <title id="title">Delimitation explained — The Real Ground</title>
+  <desc id="description">A bilingual English and Telugu explainer on delimitation, Article 82, the census figures and legal process required before electoral boundaries are readjusted.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#d7e5d9" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="header" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#12372f"/>
+      <stop offset="1" stop-color="#24584d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="2000" fill="#f6f2e8"/>
+  <rect width="1200" height="310" fill="url(#header)"/>
+  <circle cx="1052" cy="90" r="170" fill="#e99747" opacity=".12"/>
+  <circle cx="1052" cy="90" r="104" fill="none" stroke="#e99747" stroke-width="2" opacity=".55"/>
+  <circle cx="1052" cy="90" r="68" fill="#e99747"/>
+
+  <text x="64" y="58" fill="#f1ad61" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">THE REAL GROUND  /  EXPLAINER</text>
+  <text x="64" y="145" fill="#fffdf7" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700">Delimitation,</text>
+  <text x="64" y="222" fill="#f1ad61" font-family="Georgia, 'Times New Roman', serif" font-size="70" font-weight="700">explained clearly.</text>
+  <text x="66" y="270" fill="#e3eee4" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="31" font-weight="600">నియోజకవర్గాల పునర్విభజన — సులభంగా</text>
+  <rect x="972" y="226" width="164" height="42" rx="21" fill="#fffdf7" opacity=".12"/>
+  <text x="1054" y="253" fill="#fffdf7" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="1">ARTICLE 82</text>
+
+  <rect x="56" y="342" width="1088" height="340" rx="26" fill="#fffdf7"/>
+  <rect x="56" y="342" width="430" height="340" rx="26" fill="#163d35"/>
+  <path d="M56 632h430v24H56z" fill="#24584d" opacity=".8"/>
+  <text x="94" y="397" fill="#f1ad61" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">THE KEY POINT</text>
+  <text x="89" y="535" fill="#fffdf7" font-family="Arial, sans-serif" font-size="116" font-weight="800" letter-spacing="-7">2026</text>
+  <text x="93" y="603" fill="#f1ad61" font-family="Arial, sans-serif" font-size="65" font-weight="700">≠</text>
+  <text x="169" y="584" fill="#fffdf7" font-family="Arial, sans-serif" font-size="25" font-weight="700">automatic boundary</text>
+  <text x="169" y="616" fill="#fffdf7" font-family="Arial, sans-serif" font-size="25" font-weight="700">change</text>
+  <text x="530" y="397" fill="#163d35" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">THE DATE ALONE DOES NOT REDRAW THE MAP</text>
+  <text x="530" y="444" fill="#283a32" font-family="Arial, sans-serif" font-size="21">Article 82 does not make electoral boundaries change</text>
+  <text x="530" y="475" fill="#283a32" font-family="Arial, sans-serif" font-size="21">automatically when the calendar reaches 2026.</text>
+  <text x="530" y="532" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="19">2026 వచ్చిందని మాత్రమే ఎన్నికల సరిహద్దులు</text>
+  <text x="530" y="562" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="19">స్వయంగా మారవు.</text>
+  <text x="530" y="622" fill="#163d35" font-family="Arial, sans-serif" font-size="16" font-weight="700">Census figures + a process set by law matter.</text>
+  <text x="530" y="651" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="16">జనగణన గణాంకాలు, చట్టబద్ధ ప్రక్రియ కీలకం.</text>
+
+  <text x="64" y="766" fill="#163d35" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700">What can delimitation affect?</text>
+  <text x="64" y="803" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="23" font-weight="600">పునర్విభజన ఏ విషయాలపై ప్రభావం చూపవచ్చు?</text>
+
+  <rect x="56" y="836" width="344" height="260" rx="22" fill="#e6efe7"/>
+  <circle cx="105" cy="886" r="23" fill="#163d35"/>
+  <path d="M95 886h20M105 876v20" stroke="#fffdf7" stroke-width="3" stroke-linecap="round"/>
+  <text x="82" y="940" fill="#163d35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Boundaries</text>
+  <text x="82" y="974" fill="#42584d" font-family="Arial, sans-serif" font-size="17">Which areas are grouped</text>
+  <text x="82" y="999" fill="#42584d" font-family="Arial, sans-serif" font-size="17">into each constituency.</text>
+  <text x="82" y="1043" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">ఏ ప్రాంతాలు ఒకే</text>
+  <text x="82" y="1068" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">నియోజకవర్గంలో ఉంటాయి.</text>
+
+  <rect x="428" y="836" width="344" height="260" rx="22" fill="#fffdf7"/>
+  <circle cx="477" cy="886" r="23" fill="#e99747"/>
+  <path d="M467 892h20M470 884h14M474 876h6" stroke="#163d35" stroke-width="3" stroke-linecap="round"/>
+  <text x="454" y="940" fill="#163d35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Seat allocation</text>
+  <text x="454" y="974" fill="#42584d" font-family="Arial, sans-serif" font-size="17">How representation is</text>
+  <text x="454" y="999" fill="#42584d" font-family="Arial, sans-serif" font-size="17">distributed under the law.</text>
+  <text x="454" y="1043" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">చట్టం ప్రకారం స్థానాల</text>
+  <text x="454" y="1068" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">ప్రాతినిధ్య కేటాయింపు.</text>
+
+  <rect x="800" y="836" width="344" height="260" rx="22" fill="#e6efe7"/>
+  <circle cx="849" cy="886" r="23" fill="#163d35"/>
+  <circle cx="849" cy="880" r="6" fill="none" stroke="#fffdf7" stroke-width="2.5"/>
+  <path d="M837 897c2-8 22-8 24 0" fill="none" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="826" y="940" fill="#163d35" font-family="Arial, sans-serif" font-size="23" font-weight="700">Representation</text>
+  <text x="826" y="974" fill="#42584d" font-family="Arial, sans-serif" font-size="17">Which MP or MLA voters</text>
+  <text x="826" y="999" fill="#42584d" font-family="Arial, sans-serif" font-size="17">elect for an area.</text>
+  <text x="826" y="1043" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">ఒక ప్రాంతం నుంచి ప్రజలు</text>
+  <text x="826" y="1068" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">ఎన్నుకునే ఎంపీ లేదా ఎమ్మెల్యే.</text>
+
+  <rect x="0" y="1140" width="1200" height="608" fill="#163d35"/>
+  <text x="64" y="1206" fill="#f1ad61" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">THE CONSTITUTIONAL BACKGROUND</text>
+  <text x="64" y="1250" fill="#fffdf7" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700">A census, then a law-based process</text>
+  <text x="64" y="1286" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="22">జనగణన తర్వాత, పార్లమెంట్ చట్టం నిర్ణయించే ప్రక్రియ</text>
+
+  <line x1="117" y1="1352" x2="117" y2="1600" stroke="#739b83" stroke-width="3"/>
+  <circle cx="117" cy="1360" r="13" fill="#f1ad61"/>
+  <text x="157" y="1368" fill="#f1ad61" font-family="Arial, sans-serif" font-size="25" font-weight="700">1976</text>
+  <text x="254" y="1363" fill="#fffdf7" font-family="Arial, sans-serif" font-size="18" font-weight="700">42nd Amendment</text>
+  <text x="254" y="1392" fill="#d9e8dc" font-family="Arial, sans-serif" font-size="17">Froze state-wise seat allocation on the 1971 Census basis.</text>
+  <text x="254" y="1418" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">రాష్ట్రాల మధ్య స్థానాల కేటాయింపుకు 1971 జనగణన ఆధారం.</text>
+
+  <circle cx="117" cy="1456" r="13" fill="#f1ad61"/>
+  <text x="157" y="1464" fill="#f1ad61" font-family="Arial, sans-serif" font-size="25" font-weight="700">2001</text>
+  <text x="254" y="1459" fill="#fffdf7" font-family="Arial, sans-serif" font-size="18" font-weight="700">84th Amendment</text>
+  <text x="254" y="1488" fill="#d9e8dc" font-family="Arial, sans-serif" font-size="17">Extended the seat-allocation freeze to the first census after 2026.</text>
+  <text x="254" y="1514" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">స్థానాల కేటాయింపుపై నిలుపుదల 2026 తర్వాతి తొలి జనగణన వరకు పొడిగింపు.</text>
+
+  <circle cx="117" cy="1552" r="13" fill="#f1ad61"/>
+  <text x="157" y="1560" fill="#f1ad61" font-family="Arial, sans-serif" font-size="25" font-weight="700">2003</text>
+  <text x="254" y="1555" fill="#fffdf7" font-family="Arial, sans-serif" font-size="18" font-weight="700">87th Amendment</text>
+  <text x="254" y="1584" fill="#d9e8dc" font-family="Arial, sans-serif" font-size="17">Readjusted constituency boundaries using the 2001 Census.</text>
+  <text x="254" y="1610" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">నియోజకవర్గాల సరిహద్దులను 2001 జనగణన ఆధారంగా సవరించారు.</text>
+
+  <rect x="64" y="1630" width="1072" height="108" rx="14" fill="#24584d"/>
+  <text x="88" y="1657" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14" font-weight="700">Article 82: relevant figures from the first census after 2026 must be published before readjustment</text>
+  <text x="88" y="1679" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14" font-weight="700">of 1971-based state seat allocation or 2001-based boundaries is necessary.</text>
+  <text x="88" y="1707" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="14">2026 తర్వాతి తొలి జనగణన గణాంకాలు ప్రచురించే వరకు 1971 స్థానాల కేటాయింపు,</text>
+  <text x="88" y="1729" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="14">2001 సరిహద్దుల పునర్విభజన తప్పనిసరి కాదని ఆర్టికల్ 82 చెబుతోంది.</text>
+
+  <rect x="56" y="1772" width="1088" height="228" rx="24" fill="#fffdf7"/>
+  <text x="88" y="1822" fill="#e28437" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">ANDHRA PRADESH &amp; TELANGANA</text>
+  <text x="88" y="1864" fill="#163d35" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">What is not decided yet</text>
+  <text x="88" y="1902" fill="#42584d" font-family="Arial, sans-serif" font-size="18">The year 2026 alone does not set future seat counts or constituency maps.</text>
+  <text x="88" y="1932" fill="#42584d" font-family="Arial, sans-serif" font-size="18">Look for published census figures, the law and official notifications.</text>
+  <text x="88" y="1969" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">2026 ఒక్కటే భవిష్యత్తు స్థానాల సంఖ్యను లేదా మ్యాప్‌ను నిర్ణయించదు.</text>
+  <text x="88" y="1994" fill="#42584d" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">ప్రచురిత జనగణన గణాంకాలు, చట్టం, అధికారిక ప్రకటనలను చూడండి.</text>
+
+  <rect x="0" y="2020" width="1200" height="80" fill="#e9e3d5"/>
+  <text x="64" y="2052" fill="#163d35" font-family="Arial, sans-serif" font-size="15" font-weight="700">THE REAL GROUND  ·  SOURCE: CONSTITUTION OF INDIA, ARTICLE 82</text>
+  <text x="64" y="2078" fill="#587066" font-family="Arial, sans-serif" font-size="13">Unverified seat projections and bill claims are omitted. Check official notifications for updates.</text>
+</svg>
