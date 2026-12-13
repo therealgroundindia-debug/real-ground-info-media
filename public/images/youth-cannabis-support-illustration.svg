@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Choose support</title>
+  <desc id="description">An editorial illustration of a young person facing peer pressure and finding a supportive conversation.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f2e7"/>
+      <stop offset="1" stop-color="#e8f2ec"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e58a5d"/>
+      <stop offset="1" stop-color="#45a68b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173442" flood-opacity=".12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="1035" cy="122" r="63" fill="#f3cf77" opacity=".8"/>
+  <path d="M0 398 120 330l92 48 110-96 106 88 102-50 105 71 111-100 110 89 105-59 139 87v267H0Z" fill="#dbe7e2"/>
+  <path d="M0 463 123 403l97 34 113-78 102 70 102-38 109 71 112-78 111 58 112-48 119 67v214H0Z" fill="#c6d9d4"/>
+  <g fill="#f6f1e7" opacity=".86">
+    <path d="M47 330h89v132H47zM152 358h64v105h-64zM982 339h75v120h-75zM1068 311h90v149h-90z"/>
+  </g>
+  <g fill="#8ca9a5" opacity=".5">
+    <path d="M61 351h12v17H61zm25 0h12v17H86zm25 0h12v17h-12zM61 385h12v17H61zm25 0h12v17H86zm25 0h12v17h-12z"/>
+    <path d="M1000 359h12v17h-12zm25 0h12v17h-12zm25 0h12v17h-12zM1090 333h12v17h-12zm25 0h12v17h-12zm25 0h12v17h-12z"/>
+  </g>
+
+  <path d="M0 544c162-50 262-28 398 18 153 52 235 58 374 10 151-52 278-39 428 9v94H0Z" fill="#f1e5cf"/>
+  <path d="M236 573c171-38 255 47 421 32 148-13 228-87 422-61" fill="none" stroke="url(#path)" stroke-linecap="round" stroke-width="18" opacity=".85"/>
+  <path d="M1026 529l48 14-35 33" fill="none" stroke="#45a68b" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+
+  <ellipse cx="227" cy="495" rx="178" ry="29" fill="#173442" opacity=".1"/>
+  <ellipse cx="588" cy="564" rx="95" ry="19" fill="#173442" opacity=".1"/>
+  <ellipse cx="934" cy="526" rx="153" ry="27" fill="#173442" opacity=".1"/>
+
+  <g filter="url(#shadow)">
+    <path d="M78 83q0-24 24-24h245q24 0 24 24v54q0 24-24 24H204l-33 27 8-27h-77q-24 0-24-24z" fill="#fffdf8" stroke="#173442" stroke-width="4"/>
+    <text x="225" y="119" fill="#173442" font-family="Arial,sans-serif" font-size="29" font-weight="800" text-anchor="middle" letter-spacing="1">JUST ONCE?</text>
+    <path d="M702 88q0-23 23-23h252q23 0 23 23v58q0 23-23 23H843l-32 28 7-28h-93q-23 0-23-23z" fill="#fffdf8" stroke="#24775f" stroke-width="4"/>
+    <path d="M746 116h18m12 0h18m12 0h18" stroke="#24775f" stroke-linecap="round" stroke-width="7"/>
+    <path d="M848 116c0-11 15-15 22-4 7-11 22-7 22 4 0 10-22 25-22 25s-22-15-22-25Z" fill="#e58a5d"/>
+  </g>
+
+  <g stroke="#173442" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M113 478v-73q0-42 45-42h45q43 0 43 42v73" fill="#4a8f92" stroke-width="5"/>
+      <circle cx="177" cy="311" r="46" fill="#9a6047" stroke-width="5"/>
+      <path d="M132 307q2-52 51-52 43 0 47 43-21-19-42-20-24 18-56 13Z" fill="#26353b" stroke-width="5"/>
+      <path d="M162 323q15 9 30 0" fill="none" stroke="#6b3f36" stroke-width="4"/>
+      <path d="M274 481v-66q0-40 41-40h40q41 0 41 40v66" fill="#e58a5d" stroke-width="5"/>
+      <circle cx="335" cy="307" r="43" fill="#d9a176" stroke-width="5"/>
+      <path d="M293 302q0-48 44-48 39 0 42 39-25-10-43-26-17 20-43 21Z" fill="#26353b" stroke-width="5"/>
+      <path d="M321 321q14 8 28 0" fill="none" stroke="#6b3f36" stroke-width="4"/>
+      <path d="M274 416h-25m148-4 26-9" fill="none" stroke-width="9"/>
+    </g>
+
+    <g>
+      <path d="M525 548v-122q0-55 63-55t63 55v122" fill="#297d79" stroke-width="6"/>
+      <path d="M555 386q33 28 66 0l17 35-28 23h-44l-28-23z" fill="#f4c76d" stroke-width="5"/>
+      <path d="M560 548v-71m56 71v-71" fill="none" stroke="#173442" stroke-width="11"/>
+      <circle cx="588" cy="313" r="55" fill="#bd805f" stroke-width="6"/>
+      <path d="M534 308q0-60 57-60 47 0 54 46-31-5-54-29-22 24-57 24Z" fill="#26353b" stroke-width="6"/>
+      <path d="M570 319q18 8 35 0" fill="none" stroke="#70453b" stroke-width="4"/>
+      <circle cx="570" cy="306" r="3.5" fill="#173442" stroke="none"/>
+      <circle cx="605" cy="306" r="3.5" fill="#173442" stroke="none"/>
+      <path d="M546 441q-28 22-47 41m134-41q26 19 43 42" fill="none" stroke-width="12"/>
+      <path d="M499 482q-13 16-22 34m199-35q12 16 21 32" fill="none" stroke="#bd805f" stroke-width="10"/>
+      <path d="M568 404q20 25 40 0" fill="none" stroke="#173442" stroke-width="4"/>
+      <path d="M576 397h24" stroke="#173442" stroke-width="4"/>
+    </g>
+
+    <g>
+      <path d="M840 513v-81q0-48 54-48h77q54 0 54 48v81" fill="#f4c76d" stroke-width="6"/>
+      <circle cx="934" cy="322" r="52" fill="#8a5847" stroke-width="6"/>
+      <path d="M882 318q4-57 58-57 49 0 53 51-27-6-52-28-21 25-59 24Z" fill="#26353b" stroke-width="6"/>
+      <path d="M915 335q19 10 38 0" fill="none" stroke="#6b3f36" stroke-width="4"/>
+      <path d="M864 451q26-25 55-20l36 21-26 24h-42z" fill="#fffdf8" stroke-width="5"/>
+      <path d="M873 459q-22 14-35 32m102-32q22 9 42 28" fill="none" stroke="#8a5847" stroke-width="11"/>
+      <path d="M891 513v36m68-36v36" fill="none" stroke="#173442" stroke-width="12"/>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="848" y="445" width="172" height="69" rx="16" fill="#fffdf8" stroke="#24775f" stroke-width="4"/>
+    <circle cx="879" cy="480" r="19" fill="#d8eee3"/>
+    <path d="M870 480q9-14 18 0-9 13-18 0Z" fill="none" stroke="#24775f" stroke-width="3"/>
+    <text x="944" y="477" fill="#173442" font-family="Arial,sans-serif" font-size="15" font-weight="800" text-anchor="middle" letter-spacing=".7">SUPPORT</text>
+    <text x="944" y="499" fill="#24775f" font-family="Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle">14416</text>
+  </g>
+
+  <g fill="#fffdf8" opacity=".9">
+    <circle cx="445" cy="198" r="5"/><circle cx="465" cy="223" r="3"/><circle cx="770" cy="228" r="4"/>
+    <circle cx="1070" cy="246" r="5"/><circle cx="150" cy="226" r="4"/>
+  </g>
+  <path d="M44 621h1112" stroke="#173442" stroke-opacity=".12" stroke-width="2"/>
+  <text x="58" y="650" fill="#173442" font-family="Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="2">THE REAL GROUND · YOUTH HEALTH</text>
+  <text x="1140" y="650" fill="#24775f" font-family="Arial,sans-serif" font-size="14" font-weight="800" text-anchor="end" letter-spacing="1">LISTEN · SUPPORT · SEEK HELP</text>
+</svg>
