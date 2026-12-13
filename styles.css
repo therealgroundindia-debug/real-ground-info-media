@@ -169,6 +169,7 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .video-section { background: var(--green); color: var(--cream); }
 .video-section h2 { color: var(--cream); }
 .video-section .live-section-intro { color: #d5d8ce; }
+.video-section .channel-link { margin-bottom: 22px; }
 .video-card { display: flex; min-width: 0; flex-direction: column; background: #fffdf8; color: var(--ink); }
 .video-thumbnail { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #465e4d, #d49c66); }
 .video-thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
