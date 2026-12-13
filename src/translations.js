@@ -281,7 +281,7 @@ export const translations = {
     "footer.linkedin": "లింక్డ్‌ఇన్‌లో మమ్మల్ని అనుసరించండి ↗",
     "footer.about": "ది రియల్ గ్రౌండ్ గురించి",
     "footer.privacy": "గోప్యత · నిబంధనలు",
-    "footer.tagline": "ప్రాతినిధ్యం లేని గొంతుకలకు వేదిక.",
+    "footer.tagline": "ప్రతి గొంతుకకూ వేదిక.",
     "report.eyebrow": "సమాజ విభాగం",
     "report.title": "ఏం జరుగుతోందో మాకు చెప్పండి.",
     "report.intro": "ప్రాథమిక వివరాలు పంచుకోండి. మీరు పంచుకోవడానికి ఇష్టపడని వివరాలను ఈ నమూనా ఫారంలో ఇవ్వకండి.",
@@ -345,7 +345,7 @@ export function applyLanguage(language) {
 
   if (document.body.classList.contains("home-page")) {
     document.title = selected === "te"
-      ? "ది రియల్ గ్రౌండ్ — వినిపించని వారి కోసం"
+      ? "ది రియల్ గ్రౌండ్ — ప్రతి గొంతుకకూ వేదిక"
       : "The Real Ground — For the unrepresented";
   }
 }
