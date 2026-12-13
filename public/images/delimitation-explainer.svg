@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Delimitation explained — The Real Ground</title>
+  <desc id="description">A bilingual explainer graphic showing that 2026 does not automatically redraw India's electoral map. Census figures, a legal process and official boundaries are needed.</desc>
+  <defs>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#d8e6dc" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#f5f1e7"/>
+  <rect width="1200" height="126" fill="#163d35"/>
+  <circle cx="1128" cy="38" r="115" fill="#24584d" opacity=".65"/>
+  <circle cx="1128" cy="38" r="76" fill="none" stroke="#6f9c82" stroke-width="2" opacity=".6"/>
+  <text x="64" y="46" fill="#e7a14e" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">THE REAL GROUND  /  EXPLAINER</text>
+  <text x="64" y="91" fill="#fffdf7" font-family="Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1">DELIMITATION</text>
+  <text x="477" y="88" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="25" font-weight="600">నియోజకవర్గాల పునర్విభజన</text>
+  <rect x="1016" y="45" width="119" height="36" rx="18" fill="#f0a14b"/>
+  <text x="1075" y="69" fill="#163d35" font-family="Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="1">ARTICLE 82</text>
+
+  <rect x="58" y="157" width="390" height="437" rx="24" fill="#163d35"/>
+  <path d="M82 538h342M82 556h280M82 574h220" stroke="#568174" stroke-width="2" opacity=".55"/>
+  <text x="91" y="222" fill="#f0a14b" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">THE KEY POINT</text>
+  <text x="86" y="365" fill="#fffdf7" font-family="Arial, sans-serif" font-size="139" font-weight="800" letter-spacing="-8">2026</text>
+  <text x="91" y="432" fill="#f0a14b" font-family="Arial, sans-serif" font-size="70" font-weight="700">≠</text>
+  <text x="170" y="414" fill="#fffdf7" font-family="Arial, sans-serif" font-size="27" font-weight="700">automatic</text>
+  <text x="170" y="449" fill="#fffdf7" font-family="Arial, sans-serif" font-size="27" font-weight="700">map redraw</text>
+  <text x="91" y="493" fill="#d9e8dc" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="19">2026 వచ్చిందని మాత్రమే ఎన్నికల పటం మారదు</text>
+  <rect x="91" y="522" width="238" height="37" rx="18" fill="#24584d"/>
+  <text x="210" y="547" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" letter-spacing=".5">NOT AN AUTOMATIC CHANGE</text>
+
+  <rect x="474" y="157" width="668" height="437" rx="24" fill="#e4eee6"/>
+  <rect x="474" y="157" width="668" height="437" rx="24" fill="url(#grid)" opacity=".55"/>
+  <text x="516" y="211" fill="#163d35" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">WHAT THE PROCESS NEEDS</text>
+  <text x="516" y="239" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="16">అధికారిక ప్రక్రియలో అవసరమైన దశలు</text>
+
+  <path d="M550 300v190" fill="none" stroke="#97b29e" stroke-width="3" stroke-dasharray="5 8"/>
+  <circle cx="550" cy="304" r="22" fill="#163d35"/>
+  <text x="550" y="310" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">01</text>
+  <text x="590" y="298" fill="#163d35" font-family="Arial, sans-serif" font-size="21" font-weight="700">Census figures are published</text>
+  <text x="590" y="326" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">జనగణన గణాంకాలు ప్రచురితమవుతాయి</text>
+
+  <circle cx="550" cy="397" r="22" fill="#163d35"/>
+  <text x="550" y="403" fill="#fffdf7" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">02</text>
+  <text x="590" y="391" fill="#163d35" font-family="Arial, sans-serif" font-size="21" font-weight="700">Parliament sets the legal process</text>
+  <text x="590" y="419" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">పార్లమెంట్ చట్టబద్ధ ప్రక్రియను నిర్ణయిస్తుంది</text>
+
+  <circle cx="550" cy="490" r="22" fill="#e58e3f"/>
+  <text x="550" y="496" fill="#163d35" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">03</text>
+  <text x="590" y="484" fill="#163d35" font-family="Arial, sans-serif" font-size="21" font-weight="700">Official boundaries are notified</text>
+  <text x="590" y="512" fill="#587066" font-family="Noto Sans Telugu, Nirmala UI, Gautami, sans-serif" font-size="17">అధికారిక సరిహద్దులు ప్రకటించబడతాయి</text>
+
+  <text x="516" y="558" fill="#6c7d73" font-family="Arial, sans-serif" font-size="13">Illustrative graphic — not a constituency map</text>
+  <text x="64" y="641" fill="#163d35" font-family="Arial, sans-serif" font-size="15" font-weight="700">THE REAL GROUND</text>
+  <text x="1137" y="641" fill="#587066" font-family="Arial, sans-serif" font-size="14" text-anchor="end">A clear guide to Article 82</text>
+</svg>
