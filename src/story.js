@@ -112,7 +112,8 @@ function renderStory() {
   if (imageUrl) {
     const figure = document.createElement("figure");
     figure.className = "story-feature-image";
-    if (new URL(imageUrl).pathname.toLowerCase().endsWith(".svg")) {
+    const imagePath = new URL(imageUrl).pathname.toLowerCase();
+    if (imagePath.endsWith(".svg") || /(?:infographic|illustration|poster)\.(?:png|webp|jpe?g)$/.test(imagePath)) {
       figure.classList.add("story-feature-image--graphic");
     }
     const image = document.createElement("img");
