@@ -112,6 +112,9 @@ function renderStory() {
   if (imageUrl) {
     const figure = document.createElement("figure");
     figure.className = "story-feature-image";
+    if (new URL(imageUrl).pathname.toLowerCase().endsWith(".svg")) {
+      figure.classList.add("story-feature-image--graphic");
+    }
     const image = document.createElement("img");
     image.src = imageUrl;
     image.alt = title;
