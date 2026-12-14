@@ -4,11 +4,58 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#173b2d">
-    <meta name="description" content="The Real Ground — independent, community-first journalism for the unrepresented.">
-    <title>The Real Ground — For the unrepresented</title>
+    <meta name="google-site-verification" content="4atz_uguVtzE6m0QyzK_wqbn0SLNy7oS-XIRm8EzAp8">
+    <meta name="description" content="For the unrepresented. The Real Ground is independent journalism rooted in community, reporting the stories that matter across India.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Real Ground">
+    <meta property="og:title" content="The Real Ground | For the Unrepresented">
+    <meta property="og:description" content="For the unrepresented. Independent journalism, rooted in community.">
+    <meta property="og:url" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="The Real Ground | For the Unrepresented">
+    <meta name="twitter:description" content="For the unrepresented. Independent journalism, rooted in community.">
+    <title>The Real Ground | For the Unrepresented</title>
+    <link rel="canonical" href="/">
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="icon" href="/favicon.ico?v=4" sizes="any">
     <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+    <script>
+      (() => {
+        const siteUrl = new URL("/", window.location.href).href;
+        const organizationId = `${siteUrl}#organization`;
+        document.querySelector('link[rel="canonical"]').href = siteUrl;
+        document.querySelector('meta[property="og:url"]').content = siteUrl;
+
+        const structuredData = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": organizationId,
+              name: "The Real Ground",
+              legalName: "The Real Ground Info Media",
+              alternateName: "Real Ground Info Media",
+              url: siteUrl,
+              logo: new URL("/icon-512.png", siteUrl).href,
+              slogan: "For the unrepresented."
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${siteUrl}#website`,
+              url: siteUrl,
+              name: "The Real Ground",
+              alternateName: "Real Ground Info Media",
+              publisher: { "@id": organizationId }
+            }
+          ]
+        };
+        const schema = document.createElement("script");
+        schema.type = "application/ld+json";
+        schema.textContent = JSON.stringify(structuredData);
+        document.head.append(schema);
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="app.js"></script>
   </head>
