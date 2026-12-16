@@ -214,8 +214,13 @@ async function saveArticle(event) {
   let galleryUrls;
   try {
     featuredImageUrl = validateHttpsUrl(values.featured_image_url.trim(), "Featured image URL");
-    videoUrl = values.video_url.trim() ? normalizeYoutubeVideoUrl(values.video_url.trim()) : "";
-    if (values.video_url.trim() && !videoUrl) throw new Error("Enter a valid HTTPS YouTube watch, Shorts or youtu.be URL.");
+    const enteredVideoUrl = values.video_url.trim();
+    if (/^\/videos\/[^?#]+\.(?:mp4|webm|ogg)$/i.test(enteredVideoUrl)) {
+      videoUrl = enteredVideoUrl;
+    } else {
+      videoUrl = enteredVideoUrl ? normalizeYoutubeVideoUrl(enteredVideoUrl) : "";
+      if (enteredVideoUrl && !videoUrl) throw new Error("Enter a valid HTTPS YouTube URL or a /videos/ local video path.");
+    }
     galleryUrls = values.gallery_urls
       .split(/\r?\n/)
       .map((url) => url.trim())
@@ -370,9 +375,10 @@ function setupCms() {
   });
 
   let slugWasEdited = false;
+  articleForm.addEventListener("reset", () => { slugWasEdited = false; });
   articleForm.elements.slug.addEventListener("input", () => { slugWasEdited = true; });
   articleForm.elements.title_en.addEventListener("input", () => {
-    if (!slugWasEdited || !articleForm.elements.id.value) {
+    if (!articleForm.elements.id.value && !slugWasEdited) {
       articleForm.elements.slug.value = slugify(articleForm.elements.title_en.value);
     }
   });

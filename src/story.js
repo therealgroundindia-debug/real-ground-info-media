@@ -124,15 +124,28 @@ function renderStory() {
     media.push(figure);
   }
 
-  const videoUrl = normalizeYoutubeVideoUrl(story.video_url);
-  if (videoUrl) {
-    const videoLink = document.createElement("a");
-    videoLink.className = "button button-dark story-video-link";
-    videoLink.href = videoUrl;
-    videoLink.target = "_blank";
-    videoLink.rel = "noopener noreferrer";
-    videoLink.textContent = `${translate("story.video")} ↗`;
-    media.push(videoLink);
+  const storyVideoUrl = (story.video_url || "").trim();
+  const localVideoUrl = /^\/videos\/[^?#]+\.(?:mp4|webm|ogg)$/i.test(storyVideoUrl);
+  if (localVideoUrl) {
+    const video = document.createElement("video");
+    video.className = "story-native-video";
+    video.src = storyVideoUrl;
+    video.controls = true;
+    video.preload = "metadata";
+    video.playsInline = true;
+    video.setAttribute("aria-label", title);
+    media.push(video);
+  } else {
+    const videoUrl = normalizeYoutubeVideoUrl(storyVideoUrl);
+    if (videoUrl) {
+      const videoLink = document.createElement("a");
+      videoLink.className = "button button-dark story-video-link";
+      videoLink.href = videoUrl;
+      videoLink.target = "_blank";
+      videoLink.rel = "noopener noreferrer";
+      videoLink.textContent = `${translate("story.video")} ↗`;
+      media.push(videoLink);
+    }
   }
 
   const galleryUrls = Array.isArray(story.gallery_urls)
