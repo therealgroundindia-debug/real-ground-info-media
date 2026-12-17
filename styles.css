@@ -67,8 +67,9 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
 .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 34px; color: var(--muted); font-size: 11px; }
 .status-dot, .viewer-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
 .hero-art { position: relative; min-height: 385px; overflow: hidden; background: #e7dfce; }
-.hero-image { display: block; width: 100%; min-height: 0; aspect-ratio: 1355 / 563; align-self: center; overflow: hidden; background: #f8f5ec; }
-.hero-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-chessboard { display: block; width: 100%; min-height: 385px; align-self: center; overflow: hidden; background: #170d22; }
+.hero-chessboard iframe { display: block; width: 100%; height: 385px; border: 0; pointer-events: none; }
+.hero-chessboard-label { position: absolute; right: 12px; bottom: 12px; z-index: 3; padding: 8px 12px; border: 1px solid #d6a94a; border-radius: 99px; background: rgba(23,13,34,.9); color: #ffe9b0; font-size: 11px; font-weight: 700; }
 .art-sun { position: absolute; top: 43px; right: 67px; width: 86px; aspect-ratio: 1; border-radius: 50%; background: #d89051; }
 .art-horizon { position: absolute; right: 0; bottom: 85px; left: 0; height: 132px; background: #c8c0aa; clip-path: polygon(0 42%, 15% 23%, 30% 43%, 48% 18%, 66% 39%, 82% 13%, 100% 34%, 100% 100%, 0 100%); }
 .art-block { position: absolute; bottom: 84px; background: #6a7865; }
@@ -297,7 +298,8 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
   .primary-nav .nav-epaper { align-self: start; margin-top: 8px; }
   .hero { min-height: auto; grid-template-columns: 1fr 1fr; gap: 5%; padding-block: 54px; }
   .hero-art { min-height: 330px; }
-  .hero-image { min-height: 0; }
+  .hero-chessboard { min-height: 330px; }
+  .hero-chessboard iframe { height: 330px; }
   .hero h1 { font-size: clamp(39px, 6vw, 54px); }
   .art-paper { left: 17%; transform: scale(.86) rotate(5deg); transform-origin: top left; }
   .epaper-layout { grid-template-columns: 1fr; gap: 40px; }
@@ -322,7 +324,8 @@ h1 em, h2 em { color: var(--orange); font-weight: 400; }
   .hero h1 { font-size: clamp(40px, 12vw, 56px); }
   .hero-intro { font-size: 14px; }
   .hero-art { min-height: 295px; }
-  .hero-image { min-height: 0; }
+  .hero-chessboard { min-height: 295px; }
+  .hero-chessboard iframe { height: 295px; }
   .art-paper { top: 51px; left: 21%; transform: scale(.78) rotate(5deg); }
   .art-sun { top: 35px; right: 13%; width: 66px; }
   .section-pad { padding-block: 58px; }

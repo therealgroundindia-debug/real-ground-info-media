@@ -105,9 +105,16 @@ h1{background:linear-gradient(100deg,var(--ink) 35%,#e9a92f 50%,var(--ink) 65%);
 .feature-site-bar a{color:var(--ink);text-decoration:none}
 .feature-site-bar img{display:block;width:180px;height:auto}
 @media(max-width:600px){.feature-site-bar img{width:145px}}
+body.embed-mode .feature-site-bar,body.embed-mode .kicker,body.embed-mode h1,body.embed-mode .te,body.embed-mode .sub,body.embed-mode .board-wrap,body.embed-mode .bar,body.embed-mode .panel,body.embed-mode .legend,body.embed-mode h2,body.embed-mode .roles,body.embed-mode .note,body.embed-mode .foot,body.embed-mode .chips,body.embed-mode .tools,body.embed-mode .tilt{display:none!important}
+body.embed-mode .wrap{width:100%;max-width:none;margin:0;padding:0}
+body.embed-mode .arena{height:385px!important;border-radius:0!important;box-shadow:none!important}
+body.embed-mode .arena{border:0!important}
 </style>
 </head>
 <body>
+<script>
+if (new URLSearchParams(window.location.search).get("embed") === "1") document.body.classList.add("embed-mode");
+</script>
 <nav class="feature-site-bar" aria-label="The Real Ground navigation">
   <a href="index.html" aria-label="The Real Ground home"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground"></a>
   <a href="index.html#featured">← Back to news</a>
