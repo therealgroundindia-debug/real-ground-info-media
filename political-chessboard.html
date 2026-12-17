@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Political Chessboard – Andhra Pradesh 2029</title>
+<meta name="description" content="An interactive 3D chessboard of Andhra Pradesh politics, looking towards 2029. An editorial feature from The Real Ground Info Media.">
+<meta property="og:title" content="The Political Chessboard – Andhra Pradesh 2029">
+<meta property="og:description" content="Who stands where on the road to 2029? Explore the board.">
+<meta property="og:type" content="article">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f1e7;--ink:#1c1a17;--muted:#5d574d;--card:#fffdf8;--line:#d9cfba;--light:#ecdcb8;--dark:#a67c52;--accent:#b3202a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--ink:#f1eadb;--muted:#a79f8f;--card:#1f1c17;--line:#3a352c;--light:#c9b48a;--dark:#7a5a3a;--accent:#e0555e}}
+:root[data-theme="dark"]{--bg:#15130f;--ink:#f1eadb;--muted:#a79f8f;--card:#1f1c17;--line:#3a352c;--light:#c9b48a;--dark:#7a5a3a;--accent:#e0555e}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:20px 14px 40px}
+.kicker{font:700 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.05;margin:8px 0 2px;letter-spacing:-.01em}
+.te{font-size:clamp(18px,4.5vw,24px);margin:0 0 6px;color:var(--muted)}
+.sub{font:14px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 14px}
+.board-wrap{display:flex;gap:6px}
+.ranks{display:grid;grid-template-rows:repeat(8,1fr);font:11px system-ui,sans-serif;color:var(--muted);align-items:center}
+.col{flex:1;min-width:0}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:3px solid var(--ink);border-radius:4px;overflow:hidden}
+.files{display:grid;grid-template-columns:repeat(8,1fr);font:11px system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:3px}
+.sq{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;padding:0;margin:0;cursor:default;font:inherit;color:inherit;min-width:0}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.sq.p{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sq.ghost .g,.sq.ghost .n{opacity:.25}
+.gh{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-55%);line-height:1;-webkit-text-stroke:1.2px #111;paint-order:stroke fill;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45));font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font:12px/1.35 system-ui,sans-serif;color:var(--muted)}
+.bar button{font:700 12px system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.sq.p:hover,.sq.sel{outline:3px solid var(--accent);outline-offset:-3px;z-index:1}
+.g{font-size:clamp(22px,7.2vw,52px);line-height:1;-webkit-text-stroke:1.2px #111;paint-order:stroke fill;text-shadow:0 1px 0 rgba(0,0,0,.35);font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+.n{font:700 clamp(6px,1.7vw,10px)/1.05 system-ui,sans-serif;color:#111;background:rgba(255,255,255,.72);padding:1px 2px;border-radius:2px;margin-top:1px;max-width:96%;overflow:hidden;white-space:nowrap;text-overflow:clip}
+.panel{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:6px;padding:12px 14px;min-height:96px}
+.panel b{font-size:18px}
+.tag{display:inline-block;font:700 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111;padding:2px 7px;border-radius:99px;margin-bottom:4px}
+.panel p{margin:4px 0 0;font:14px/1.45 system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0;font:13px system-ui,sans-serif}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;border:1.5px solid #111;display:inline-block}
+.roles{width:100%;border-collapse:collapse;font:13px/1.35 system-ui,sans-serif;margin-top:6px}
+.roles td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.roles td:first-child{white-space:nowrap;font-weight:700;padding-right:10px}
+.note{font:13px/1.5 system-ui,sans-serif;color:var(--muted);border-top:2px solid var(--ink);margin-top:18px;padding-top:10px}
+.foot{text-align:center;margin-top:22px;font:700 13px system-ui,sans-serif;letter-spacing:.2em}
+.foot small{display:block;font-weight:400;letter-spacing:.12em;color:var(--muted);margin-top:2px}
+h2{font-size:18px;margin:22px 0 4px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee6;--ink:#241233;--muted:#665a70;--card:#fffaf2;--line:#d8cbbd;--light:#f1dfb9;--dark:#9a6a43;--accent:#a3174f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#170d22;--ink:#f6ecdc;--muted:#b5a5c0;--card:#241634;--line:#453154;--light:#d9bd8b;--dark:#76492f;--accent:#f0b443}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#170d22;--ink:#f6ecdc;--muted:#b5a5c0;--card:#241634;--line:#453154;--light:#d9bd8b;--dark:#76492f;--accent:#f0b443}
+h1{font-family:"Rozha One",Georgia,serif;font-weight:400;letter-spacing:0}
+.te{font-family:"Noto Sans Telugu",sans-serif}
+.kicker{letter-spacing:0;text-transform:none}
+.board-wrap{background:linear-gradient(145deg,#6b3a22,#2e160d 55%,#5a2f1b);padding:12px 12px 8px 6px;border-radius:14px;box-shadow:0 18px 40px rgba(30,8,20,.4),inset 0 0 0 2px #d6a94a}
+.ranks,.files{color:#f3d99a}
+.board{border:2px solid #d6a94a;border-radius:2px}
+.sq{box-shadow:inset 0 0 14px rgba(60,25,5,.22)}
+.g{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));transition:transform .18s}
+.sq.p:hover .g{transform:translateY(-4px) scale(1.1)}
+.sq.sel{background:radial-gradient(circle,#fff6b8,#e9b93f)}
+.sq .g,.sq .n{transition:opacity .25s,transform .18s}
+.sq.dim .g,.sq.dim .n{opacity:.14}
+.board.aim .sq:not(.p):after{content:"";width:18%;aspect-ratio:1;border-radius:50%;background:rgba(40,10,50,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button,.tools button{font:600 13px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips i{width:11px;height:11px;border-radius:50%}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools button:disabled{opacity:.4;cursor:default}
+.bar button{display:none}
+.legend{display:none}
+.panel{box-shadow:0 8px 22px rgba(30,8,40,.14);border-radius:12px}
+.panel.in{animation:in .35s ease-out}
+@keyframes in{from{opacity:.2;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.col{container-type:normal}
+.board-wrap{margin:0 0 22px;transform:perspective(1100px) rotateX(var(--t,38deg));transform-style:preserve-3d;transform-origin:50% 60%;box-shadow:0 6px 0 #4a2413,0 12px 0 #35180c,0 16px 0 #240f07,0 36px 40px rgba(20,5,15,.45),inset 0 0 0 2px #d6a94a;transition:transform .2s}
+.col,.board,.sq{transform-style:preserve-3d}
+.board{overflow:visible}
+.g{display:block;transform-origin:50% 100%;rotate:x calc(var(--t,38deg) * -1);text-shadow:1px 1px 0 #222,2px 2px 0 #1a1a1a,3px 3px 0 #111,4px 7px 8px rgba(0,0,0,.45);filter:none}
+.tilt{display:flex;align-items:center;gap:10px;font:600 13px system-ui,sans-serif;margin-top:10px}
+.tilt input{flex:1;accent-color:var(--accent)}
+.wrap{max-width:1080px}
+.arena{position:relative;background:radial-gradient(ellipse at 50% 38%,#4a1f66 0%,#1d0b30 45%,#07030d 100%)!important;box-shadow:0 24px 60px rgba(20,4,40,.55),0 0 0 1px #d6a94a,0 0 34px rgba(214,169,74,.28)}
+.arena canvas{position:relative;z-index:1}
+.hud{position:absolute;z-index:2;top:10px;right:10px;left:10px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.hud button{font:700 12px system-ui,sans-serif;color:#ffe9b0;background:rgba(15,6,25,.7);border:1px solid rgba(214,169,74,.6);border-radius:99px;padding:8px 12px;cursor:pointer}
+.hud button:hover{background:#d6a94a;color:#1a0b28}
+.card3d{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;max-width:460px;padding:10px 14px;border-radius:10px;border-left:6px solid #d6a94a;background:rgba(12,5,22,.82);color:#f6ecdc;font:13px/1.4 system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(12px);transition:.35s}
+.card3d.on{opacity:1;transform:none}
+.card3d b{display:block;font:400 clamp(20px,5vw,30px)/1.15 "Rozha One",Georgia,serif}
+.card3d small{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{background:linear-gradient(100deg,var(--ink) 35%,#e9a92f 50%,var(--ink) 65%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.feature-site-bar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1080px,calc(100% - 28px));margin:12px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:700 13px system-ui,sans-serif}
+.feature-site-bar a{color:var(--ink);text-decoration:none}
+.feature-site-bar img{display:block;width:180px;height:auto}
+@media(max-width:600px){.feature-site-bar img{width:145px}}
+</style>
+</head>
+<body>
+<nav class="feature-site-bar" aria-label="The Real Ground navigation">
+  <a href="index.html" aria-label="The Real Ground home"><img src="assets/brand/RealGround_logo_color.svg" alt="The Real Ground"></a>
+  <a href="index.html#featured">← Back to news</a>
+</nav>
+<div class="wrap">
+  <div class="kicker">December 2026 · Looking towards 2029</div>
+  <h1>The Political Chessboard</h1>
+  <p class="te">ఆంధ్రప్రదేశ్ రాజకీయ చదరంగం</p>
+  <p class="sub">2029: The game is on. Press ▶ Cinematic tour for the show. Drag a piece to move it, drag empty space to turn the board, pinch or scroll to zoom. Pick a party to spotlight it, or take the tour. Tap a piece to see who it represents.</p>
+
+  <div class="board-wrap">
+    <div class="ranks" id="ranks"></div>
+    <div class="col">
+      <div class="board" id="board" role="grid" aria-label="Andhra Pradesh political chessboard"></div>
+      <div class="files" id="files"></div>
+    </div>
+  </div>
+
+  <div class="bar"><span>Dropping on another piece swaps them. There are no captures, and moves are not saved.</span><button type="button" id="reset">Reset board</button></div>
+
+  <div class="panel" id="panel">
+    <b>Tap a piece</b>
+    <p>Each party has its own king, queen, rooks and pawns. This is not one game with two sides.</p>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <h2>What the pieces mean</h2>
+  <table class="roles">
+    <tr><td>♚ King</td><td>The party’s principal leader</td></tr>
+    <tr><td>♛ Queen</td><td>Main organisational or political power centre</td></tr>
+    <tr><td>♜ Rook</td><td>Strong alliance partner or major regional leader</td></tr>
+    <tr><td>♝ Bishop</td><td>State organisational or national-leadership link</td></tr>
+    <tr><td>♞ Knight</td><td>Leader with independent political influence</td></tr>
+    <tr><td>♟ Pawn</td><td>Ministers, MPs, MLAs, spokespersons, cadre</td></tr>
+  </table>
+
+  <p class="note"><b>Editorial note:</b> The chess positions are analytical metaphors, not claims of secret coordination, succession plans or alliances. Roles are as publicly reported in December 2026. This is a working board, not a full list of every MLA or MP, and it changes as parties make moves.</p>
+
+  <div class="foot"><a href="https://www.realgroundinfomedia.com/" target="_top" style="color:inherit;text-decoration:none">THE REAL GROUND INFO MEDIA</a><small>FOR THE UNREPRESENTED</small></div>
+</div>
+
+<script>
+var P={
+ tdp:{n:"TDP",c:"#f2c200"},
+ jsp:{n:"Jana Sena",c:"#e0414b"},
+ bjp:{n:"BJP",c:"#ff8a1f"},
+ ysrcp:{n:"YSRCP",c:"#3b7bd4"},
+ inc:{n:"Congress",c:"#35b3a6"},
+ prp:{n:"PRP",c:"#9b6fd6"},
+ oth:{n:"Others",c:"#a39d92"}
+};
+var K="\u265A\uFE0E",Q="\u265B\uFE0E",R="\u265C\uFE0E",B="\u265D\uFE0E",N="\u265E\uFE0E",W="\u265F\uFE0E";
+var pcs={
+ // TDP (bottom rank)
+ a1:[R,"tdp","Atchannaidu","Kinjarapu Atchannaidu","Rook","Senior TDP leader and minister, with a significant role in state-level party organisation."],
+ b1:[N,"tdp","R.M. Naidu","K. Ram Mohan Naidu","Knight","Union Minister and TDP National General Secretary."],
+ c1:[B,"tdp","Palla","Palla Srinivasa Rao","Bishop","Gajuwaka MLA and State TDP President, retained in the April 2026 restructuring."],
+ d1:[Q,"tdp","Lokesh","Nara Lokesh","Queen","Minister and TDP National Working President (appointed April 2026). It makes leadership transition a fair question for analysis; it does not prove any future CM decision."],
+ e1:[K,"tdp","Naidu","N. Chandrababu Naidu","King","Chief Minister and TDP National President. This board does not infer a succession decision."],
+ f1:[B,"tdp","Kilaru","Rajesh Kilaru","Bishop","TDP National General Secretary, described in reporting as a close Lokesh associate and party strategist."],
+ g1:[N,"tdp","Shabari","Byreddy Shabari","Knight","Nandyal MP and TDP National General Secretary, the party’s first woman National General Secretary (April 2026)."],
+ h1:[W,"tdp","TDP cadre","TDP cadre and elected representatives","Pawn","MLAs, MPs, district and mandal leaders, booth committees and party workers."],
+ // Jana Sena
+ a3:[R,"jsp","Nagababu","Nagababu","Rook","Jana Sena MLC with Cabinet rank as chair of the AP GREEN executive committee (August 2026). He does not hold a ministry."],
+ b3:[K,"jsp","Pawan","K. Pawan Kalyan","King","Deputy Chief Minister and Jana Sena President. A separate political centre within the NDA alliance."],
+ c3:[Q,"jsp","Nadendla","Nadendla Manohar","Queen","Senior Jana Sena leader and minister. The queen label is an editorial metaphor."],
+ d3:[N,"jsp","Durgesh","Kandula Durgesh","Knight","Jana Sena minister and visible party face in the state government."],
+ b4:[W,"jsp","JSP cadre","Jana Sena MLAs and cadre","Pawn","Elected representatives, constituency teams, district and mandal units, and volunteers."],
+ // BJP
+ f3:[K,"bjp","Madhav","P. V. N. Madhav","King","Andhra Pradesh BJP President (since July 2025)."],
+ g3:[R,"bjp","Satya Kumar","Y. Satya Kumar Yadav","Rook","BJP minister in the AP government and a prominent state-level party figure."],
+ h3:[B,"bjp","BJP national","BJP national leadership","Bishop","A collective institutional role: shapes the Centre–state equation of the alliance."],
+ g4:[W,"bjp","BJP cadre","BJP MLAs and cadre","Pawn","BJP legislators, district and mandal units and workers. Its scale and independence are open questions for 2029."],
+ // Others, middle
+ d5:[N,"oth","Left","CPI / CPI(M) and Left parties","Knight","Part of AP’s political landscape; this board does not assess their current electoral role or alliances."],
+ e4:[W,"oth","Others","BSP, independents and local groups","Pawn","Smaller parties, independents and local groups can influence constituency contests. No statewide alliance or 2029 impact is assumed."],
+ // Congress
+ b5:[K,"inc","Sharmila","Y. S. Sharmila","King","President of the Andhra Pradesh Congress Committee. Its revival is an open political question."],
+ a5:[W,"inc","INC units","AP Congress organisation","Pawn","State and district units, represented collectively rather than assigning unverified individual roles."],
+ // PRP
+ g5:[K,"prp","Vijayasai","V. Vijayasai Reddy","King","Founder and President of the Parivartan Rajneeti Party, launched 11 November 2026. These are party declarations, not verified outcomes."],
+ h5:[W,"prp","PRP cadre","PRP emerging organisation","Pawn","State-to-booth structure described by the party. Actual depth and support will show over time."],
+ // YSRCP (top rank)
+ a8:[R,"ysrcp","Botsa","Botsa Satyanarayana","Rook","Senior YSRCP leader."],
+ b8:[N,"ysrcp","Midhun","P. V. Midhun Reddy","Knight","YSRCP MP and senior party figure."],
+ c8:[B,"ysrcp","Subba Reddy","Y. V. Subba Reddy","Bishop","Senior YSRCP leader and former Rajya Sabha member."],
+ d8:[Q,"ysrcp","Sajjala","Sajjala Ramakrishna Reddy","Queen","Senior YSRCP organisational figure. A visible role, not a claim of exclusive control."],
+ e8:[K,"ysrcp","Jagan","Y. S. Jagan Mohan Reddy","King","YSRCP President and former Chief Minister. Rebuilding the party is a central opposition question."],
+ f8:[N,"ysrcp","Roja","R. K. Roja","Knight","Former minister and prominent public face of YSRCP."],
+ g8:[R,"ysrcp","Peddireddy","Peddireddy Ramachandra Reddy","Rook","Senior YSRCP leader and former minister."],
+ h8:[W,"ysrcp","YSRCP cadre","YSRCP cadre and representatives","Pawn","MLAs, MPs, constituency leaders, district and mandal units and booth workers."]
+};
+var board=document.getElementById("board"),panel=document.getElementById("panel");
+var files="abcdefgh",els={},state={},sel=null,drag=null,justDragged=false;
+function reset(){state={};for(var k in pcs)state[k]=pcs[k];sel=null;render();}
+for(var r=8;r>=1;r--){
+  var rk=document.createElement("div");rk.textContent=r;document.getElementById("ranks").appendChild(rk);
+  for(var f=0;f<8;f++){
+    var id=files[f]+r,b=document.createElement("button");
+    b.className="sq "+((f+r)%2===0?"d":"l");b.type="button";b.dataset.sq=id;
+    els[id]=b;board.appendChild(b);
+  }
+}
+for(var i=0;i<8;i++){var fl=document.createElement("div");fl.textContent=files[i];document.getElementById("files").appendChild(fl)}
+function render(){
+  for(var id in els){
+    var b=els[id],p=state[id];
+    b.innerHTML="";
+    b.classList.toggle("p",!!p);
+    b.classList.toggle("sel",sel===id);
+    b.classList.toggle("ghost",!!(drag&&drag.on&&drag.id===id));
+    b.tabIndex=(p||sel)?0:-1;
+    if(p){
+      var g=document.createElement("span");g.className="g";g.textContent=p[0];g.style.color=P[p[1]].c;
+      var n=document.createElement("span");n.className="n";n.textContent=p[2];
+      b.appendChild(g);b.appendChild(n);
+      b.setAttribute("aria-label",p[3]+", "+P[p[1]].n+" "+p[4]+", square "+id);
+    }else{b.setAttribute("aria-label","Empty square "+id)}
+  }
+}
+function show(p){
+  panel.style.borderLeftColor=P[p[1]].c;
+  panel.innerHTML='<span class="tag" style="background:'+P[p[1]].c+'">'+P[p[1]].n+' · '+p[4]+'</span><br><b>'+p[3]+'</b><p>'+p[5]+'</p>';
+}
+function moveTo(from,to){
+  if(from===to)return;
+  var a=state[from],c=state[to];
+  state[to]=a;
+  if(c)state[from]=c;else delete state[from];
+  sel=to;render();show(a);
+}
+board.addEventListener("click",function(e){
+  if(justDragged)return;
+  var q=e.target.closest(".sq");if(!q)return;
+  var id=q.dataset.sq;
+  if(state[id]){sel=id;render();show(state[id]);}
+  else if(sel){moveTo(sel,id);}
+});
+board.addEventListener("pointerdown",function(e){
+  var q=e.target.closest(".sq");
+  if(!q||!state[q.dataset.sq]||e.button>0)return;
+  drag={id:q.dataset.sq,x:e.clientX,y:e.clientY,on:false,ghost:null};
+});
+document.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  if(!drag.on){
+    if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<8)return;
+    drag.on=true;sel=drag.id;
+    var p=state[drag.id],g=document.createElement("div");
+    g.className="gh";g.textContent=p[0];g.style.color=P[p[1]].c;
+    var sz=els[drag.id].getBoundingClientRect().width;
+    g.style.fontSize=Math.round(sz*.7)+"px";
+    document.body.appendChild(g);drag.ghost=g;
+    render();show(p);
+  }
+  drag.ghost.style.left=e.clientX+"px";drag.ghost.style.top=e.clientY+"px";
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag)return;
+  var d=drag;drag=null;
+  if(d.on){
+    d.ghost.remove();
+    var t=cancel?null:document.elementFromPoint(e.clientX,e.clientY);
+    var q=t&&t.closest?t.closest(".sq"):null;
+    if(q&&els[q.dataset.sq]===q)moveTo(d.id,q.dataset.sq);else render();
+    justDragged=true;setTimeout(function(){justDragged=false},60);
+  }
+}
+document.addEventListener("pointerup",function(e){endDrag(e,false)});
+document.addEventListener("pointercancel",function(e){endDrag(e,true)});
+document.getElementById("reset").onclick=reset;
+var lg=document.getElementById("legend");
+for(var k in P){var s=document.createElement("span");s.innerHTML='<i style="background:'+P[k].c+'"></i>'+P[k].n;lg.appendChild(s)}
+reset();
+var spot=null,hist=[],tour=-1,TOUR=["e1","b3","f3","b5","e8","g5"];
+var chips=document.createElement("div");chips.className="chips";
+document.querySelector(".board-wrap").before(chips);
+var tools=document.createElement("div");tools.className="tools";
+tools.innerHTML='<button type="button">Tour the leaders</button><button type="button">Undo</button><button type="button">Reset board</button>';
+document.querySelector(".bar").after(tools);
+var tb=tools.children;
+["all"].concat(Object.keys(P)).forEach(function(k){
+  var c=document.createElement("button");c.type="button";c.dataset.k=k;
+  c.innerHTML=k==="all"?"All parties":'<i style="background:'+P[k].c+'"></i>'+P[k].n;
+  c.onclick=function(){spot=(k==="all"||spot===k)?null:k;render()};chips.appendChild(c);
+});
+var baseRender=render,baseMove=moveTo,baseShow=show;
+render=function(){
+  baseRender();
+  for(var id in els)els[id].classList.toggle("dim",!!(spot&&state[id]&&state[id][1]!==spot));
+  Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c.dataset.k===(spot||"all"))});
+  board.classList.toggle("aim",!!sel);tb[1].disabled=!hist.length;
+};
+show=function(p){baseShow(p);panel.classList.remove("in");void panel.offsetWidth;panel.classList.add("in")};
+moveTo=function(from,to){
+  if(from===to)return;
+  hist.push(Object.assign({},state));
+  var a=els[from].getBoundingClientRect();
+  baseMove(from,to);
+  var b=els[to].getBoundingClientRect();
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    Array.prototype.forEach.call(els[to].children,function(x){x.animate([{transform:"translate("+(a.left-b.left)+"px,"+(a.top-b.top)+"px)"},{transform:"none"}],{duration:300,easing:"ease-out"})});
+};
+panel.setAttribute("aria-live","polite");
+tb[0].onclick=function(){
+  tour=(tour+1)%TOUR.length;
+  var p=pcs[TOUR[tour]],id=Object.keys(state).filter(function(k){return state[k]===p})[0];
+  sel=id;spot=p[1];render();show(p);
+  tb[0].textContent="Next leader ("+(tour+1)+" of "+TOUR.length+")";
+};
+tb[1].onclick=function(){if(hist.length){state=hist.pop();sel=null;render()}};
+tb[2].onclick=function(){hist=[];spot=null;tour=-1;tb[0].textContent="Tour the leaders";reset()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){sel=spot=null;render()}});
+var tl=document.createElement("label");tl.className="tilt";
+tl.innerHTML='3D tilt <input type="range" min="0" max="50" value="38">';
+tools.after(tl);
+tl.firstElementChild.oninput=function(){document.querySelector(".board-wrap").style.setProperty("--t",this.value+"deg")};
+reset();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+if(!window.THREE)return;
+var T=THREE,R3;
+try{R3=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+var flat=document.querySelector(".board-wrap"),box=document.createElement("div"),cv=R3.domElement;
+box.className="arena";box.style.cssText="border-radius:16px;overflow:hidden;height:max(340px,min(120vw,90vh,820px))";
+cv.style.cssText="display:block;touch-action:none;cursor:grab";
+box.appendChild(cv);flat.before(box);flat.style.display="none";
+document.querySelector(".tilt").remove();
+R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,100);
+sc.add(new T.HemisphereLight(0xfff4e0,0x222222,.4));
+var sun=new T.DirectionalLight(0xffffff,.8);sun.position.set(4,10,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+["left","bottom"].forEach(function(k){sun.shadow.camera[k]=-7});["right","top"].forEach(function(k){sun.shadow.camera[k]=7});sc.add(sun);
+function mat(c,r,m){return new T.MeshStandardMaterial({color:c,roughness:r===undefined?.4:r,metalness:m||0})}
+function mesh(g,m,y,par){var o=new T.Mesh(g,m);o.position.y=y||0;o.castShadow=o.receiveShadow=true;(par||sc).add(o);return o}
+mesh(new T.BoxGeometry(9,.5,9),mat(0x17120f,.14,.5),-.36);
+mesh(new T.BoxGeometry(8.24,.1,8.24),mat(0xe8bd5a,.2,.85),-.12);
+mesh(new T.BoxGeometry(9.14,.07,9.14),mat(0xe8bd5a,.2,.85),-.14);
+mesh(new T.BoxGeometry(9.14,.07,9.14),mat(0xe8bd5a,.2,.85),-.58);
+var env=new T.Scene();env.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:0x333333,side:T.BackSide})));
+[[0,14,0,0xffffff,9],[-12,5,6,0xffdca0,5],[12,4,-6,0xa9c4ff,5]].forEach(function(a){var o=new T.Mesh(new T.SphereGeometry(a[4]/2,16,12),new T.MeshBasicMaterial({color:a[3]}));o.position.set(a[0],a[1],a[2]);env.add(o)});
+sc.environment=new T.PMREMGenerator(R3).fromScene(env,.04).texture;
+function tex(w,h,draw){var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"));var t=new T.CanvasTexture(c);t.anisotropy=8;return t}
+var grain=tex(256,256,function(x){x.fillStyle="#eee";x.fillRect(0,0,256,256);for(var i=0;i<24;i++){x.strokeStyle="rgba(95,85,75,"+(.05+Math.random()*.18)+")";x.lineWidth=1+Math.random()*3;var y=Math.random()*256;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(80,y+90*Math.random(),170,y-90*Math.random(),256,y+6);x.stroke()}});
+function coord(ch,px,pz){var o=new T.Mesh(new T.PlaneGeometry(.34,.34),new T.MeshBasicMaterial({transparent:true,map:tex(64,64,function(x){x.fillStyle="#f3d99a";x.font="bold 44px Georgia,serif";x.textAlign="center";x.textBaseline="middle";x.fillText(ch,32,34)})}));o.rotation.x=-Math.PI/2;o.position.set(px,-.1,pz);sc.add(o)}
+for(var n=0;n<8;n++){coord(files[n],n-3.5,4.31);coord(String(n+1),-4.31,3.5-n)}
+var tiles={},pick=[];
+Object.keys(els).forEach(function(id){
+  var x=files.indexOf(id[0])-3.5,z=4.5-+id[1];
+  var t=mesh(new T.BoxGeometry(1,.1,1),mat((files.indexOf(id[0])+ +id[1])%2?0x3a3230:0xf7eeda,.14,.15),-.05);t.material.map=grain;
+  t.position.x=x;t.position.z=z;t.userData={sq:id,c:t.material.color.getHex()};tiles[id]=t;pick.push(t);
+});
+function lathe(pts,m,g){mesh(new T.LatheGeometry(pts.map(function(p){return new T.Vector2(p[0],p[1])}),56),m,0,g)}
+var base=[[0,0],[.34,0],[.355,.04],[.32,.085],[.23,.12],[.16,.18],[.125,.24],[.11,.3]];
+function build(p){
+  var g=new T.Group(),m=mat(P[p[1]].c,.1,.55),gm=mat(0xf2c766,.2,.9),t=p[4][0]+p[4][1];
+  [[.25,.118],{Pa:[.18,.5],Ro:[.26,.7],Kn:[.2,.34],Bi:[.19,.76],Qu:[.23,.98],Ki:[.23,.98]}[t]].forEach(function(a){mesh(new T.TorusGeometry(a[0],.028,12,48),gm,a[1],g).rotation.x=Math.PI/2});
+  function ball(r,y,x,z){var o=mesh(new T.SphereGeometry(r,20,16),m,y,g);o.position.x=x||0;o.position.z=z||0}
+  function cube(w,h,d,y,x,z){var o=mesh(new T.BoxGeometry(w,h,d),m,y,g);o.position.x=x||0;o.position.z=z||0}
+  if(t==="Pa"){lathe(base.concat([[.085,.45],[.18,.5],[0,.53]]),m,g);ball(.165,.68)}
+  else if(t==="Ro"){lathe(base.concat([[.14,.55],[.18,.64],[.26,.7],[.27,.82],[0,.82]]),m,g);for(var i=0;i<4;i++)cube(.15,.15,.15,.89,Math.cos(i*Math.PI/2)*.22,Math.sin(i*Math.PI/2)*.22)}
+  else if(t==="Kn"){lathe(base.concat([[.2,.34],[0,.34]]),m,g);
+    var h=new T.Shape();h.moveTo(-.22,0);h.lineTo(.2,0);h.quadraticCurveTo(.05,.3,.12,.42);h.lineTo(.34,.36);h.lineTo(.38,.52);h.lineTo(.1,.78);h.lineTo(.04,.92);h.lineTo(-.06,.78);h.quadraticCurveTo(-.34,.55,-.22,0);
+    var e=mesh(new T.ExtrudeGeometry(h,{depth:.18,bevelEnabled:true,bevelSize:.03,bevelThickness:.04}),m,.3,g);e.position.z=-.09}
+  else if(t==="Bi"){lathe(base.concat([[.08,.7],[.19,.76],[.075,.8],[.15,.9],[.175,.99],[.14,1.1],[0,1.22]]),m,g);ball(.055,1.26)}
+  else{lathe(base.concat([[.075,.75],[.09,.92],[.23,.98],[.095,1.03],[.14,1.15],[.22,1.32],[0,1.3]]),m,g);
+    if(t==="Qu"){for(var j=0;j<8;j++)ball(.04,1.35,Math.cos(j*Math.PI/4)*.2,Math.sin(j*Math.PI/4)*.2);ball(.085,1.4)}
+    else{cube(.065,.36,.065,1.48);cube(.23,.065,.065,1.53)}}
+  var c=document.createElement("canvas");c.width=256;c.height=64;var x=c.getContext("2d");
+  x.font="bold 34px system-ui,sans-serif";var w=Math.min(250,x.measureText(p[2]).width+22);
+  x.fillStyle="rgba(255,250,240,.94)";x.fillRect(128-w/2,8,w,48);x.fillStyle="#1c0f28";x.textAlign="center";x.textBaseline="middle";x.fillText(p[2],128,33,238);
+  var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));
+  sp.scale.set(.96,.24,1);sp.position.set(0,{Pa:1.05,Ro:1.2,Kn:1.45,Bi:1.52,Qu:1.7,Ki:1.92}[t],0);sp.raycast=function(){};g.add(sp);
+  g.userData={m:m,gm:gm,sp:sp};sc.add(g);pick.push(g);return g;
+}
+var men={};for(var k in pcs)men[k]=build(pcs[k]);
+function sync(){
+  for(var id in tiles)tiles[id].material.color.setHex(sel===id?0xffc933:tiles[id].userData.c);
+  for(var k in pcs){
+    var g=men[k],at=Object.keys(state).filter(function(i){return state[i]===pcs[k]})[0],dim=!!(spot&&pcs[k][1]!==spot);
+    if(g.userData.sq!==at){g.userData.sq=at;g.userData.to=tiles[at].position}
+    [g.userData.m,g.userData.gm].forEach(function(q){q.transparent=dim;q.opacity=dim?.15:1});g.userData.sp.visible=!dim;
+  }
+}
+var W=[
+["e8","e1","Jagan criticised Naidu over a lower age limit for police recruitment","14 Dec","https://thechenabtimes.com/2026/12/15/andhra-pradesh-jagan-accuses-naidu-of-reducing-police-recruitment-age-limit/"],
+["e8","d1","Jagan faulted the many portfolios held by Lokesh","14 Dec","https://thechenabtimes.com/2026/12/15/andhra-pradesh-jagan-accuses-naidu-of-reducing-police-recruitment-age-limit/"],
+["h8","b3","A YSRCP wing leader challenged Naidu, Pawan and Lokesh to order a probe into their fund-diversion claim","14 Dec","https://www.aninews.in/news/national/general-news/release-evidence-instead-of-misleading-public-ysrcp-challenges-naidu-govt-to-probe-alleged-diversion-of-panchayat-funds-under-jagan-reddys-tenure16020261214232026/"],
+["b3","e8","The claim that challenge answers: panchayat funds were diverted under Jagan’s government (alleged)","Dec","https://www.aninews.in/news/national/general-news/release-evidence-instead-of-misleading-public-ysrcp-challenges-naidu-govt-to-probe-alleged-diversion-of-panchayat-funds-under-jagan-reddys-tenure16020261214232026/"],
+["d1","h8","Lokesh warned the YSRCP in the Assembly","7 Dec","https://www.telugu360.com/video-minister-nara-lokesh-warns-ysrcp-in-ap-assembly-pawan-kalyan/"],
+["g5","e8","Vijayasai attacked Jagan’s party over an alleged assault on a PRP functionary","15 Dec","https://tupaki.com/latest-news/vijayasai-reddy-strong-comments-against-ys-jagan-1519978"],
+["b5","e8","Sharmila demanded an apology over a Sakshi article about her","Nov","https://www.thenewsminute.com/andhra-pradesh/ys-sharmila-asks-jagan-to-apologise-for-sakshi-article-on-her-meeting-with-cm-naidu"],
+["g5","d8","Vijayasai accused Sajjala of sidelining leaders (alleged)","Aug","https://www.greatandhra.com/politics/andhra-news/sajjala-physically-attacked-me-vijayasai-drops-bombshell/"],
+["g5","e1","Vijayasai questioned contradictions in Naidu’s political alignments","Oct","https://www.metroindia.net/news/articlenews/vijayasai-reddy-flags-alliance-contradictions-46220"]];
+var MOVE={e1:"e3",d1:"d3",b3:"c4",e8:"e6",d8:"d7",b5:"b6",g5:"g6",h8:"f5"},war=false,saved,arrows=new T.Group();sc.add(arrows);
+function at(k){return Object.keys(state).filter(function(i){return state[i]===pcs[k]})[0]}
+var flows=[];
+function draw(){
+  arrows.children.forEach(function(o){o.geometry.dispose();o.material.dispose()});arrows.clear();flows=[];if(!war)return;
+  W.forEach(function(w){
+    var f=at(w[0]),to=at(w[1]);if(sel&&sel!==f&&sel!==to)return;
+    var a=tiles[f].position.clone(),b=tiles[to].position.clone();a.y=b.y=.4;
+    var mid=a.clone().add(b).multiplyScalar(.5);mid.y=1.4+a.distanceTo(b)*.3;
+    var cu=new T.QuadraticBezierCurve3(a,mid,b),m=new T.MeshBasicMaterial({color:P[pcs[w[0]][1]].c});
+    m.transparent=true;m.opacity=.55;arrows.add(new T.Mesh(new T.TubeGeometry(cu,40,.03,8),m));
+    for(var q=0;q<3;q++){var dot=new T.Mesh(new T.SphereGeometry(.085,10,8),new T.MeshBasicMaterial({color:P[pcs[w[0]][1]].c,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));arrows.add(dot);flows.push([dot,cu,q/3+flows.length*.037])}
+    var tip=new T.Mesh(new T.ConeGeometry(.14,.36,16),m);tip.position.copy(cu.getPoint(.93));tip.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),cu.getTangent(.93));arrows.add(tip);
+  });
+}
+var wb=document.createElement("div");wb.className="tools";wb.style.margin="0 0 10px";wb.innerHTML='<button type="button">⚔️ Show who is attacking whom</button>';box.before(wb);
+var list=document.createElement("div");list.style.cssText="display:none;font:13px/1.45 system-ui,sans-serif";
+list.innerHTML='<h2>Recent public attacks, 2026</h2><p>Arrows show reported statements, not plots, and allegations are unproven. This is a selection; no BJP exchange was picked up. Tap a piece to see only its arrows.</p><ul>'+W.map(function(w){return '<li><b>'+pcs[w[0]][2]+' → '+pcs[w[1]][2]+'</b> ('+w[3]+'): '+w[2]+'. <a style="color:inherit" target="_blank" rel="noopener" href="'+w[4]+'">Source</a></li>'}).join("")+'</ul>';
+document.querySelector(".legend").before(list);
+wb.firstChild.onclick=function(){
+  war=!war;sel=spot=null;
+  if(war){saved=state;var n={};for(var id in pcs)n[MOVE[id]||HOME[id]||id]=pcs[id];state=n;ph=.5}else state=saved;
+  hist=[];list.style.display=war?"block":"none";
+  this.textContent=war?"Back to the normal board":"⚔️ Show who is attacking whom";render();
+};
+tb[2].addEventListener("click",function(){war=false;list.style.display="none";wb.firstChild.textContent="⚔️ Show who is attacking whom";render()});
+var HOME={a3:"a2",d3:"b2",b3:"c2",c3:"d2",b4:"c3",f3:"f2",g3:"g2",h3:"h2",g4:"f3"};
+reset=function(){state={};for(var k in pcs)state[HOME[k]||k]=pcs[k];sel=null;render()};
+var marks=[["e8",0xff2d2d],["b3",0x35e08a]].map(function(a){var o=new T.Mesh(new T.TorusGeometry(.44,.045,10,48),new T.MeshBasicMaterial({color:a[1]}));o.rotation.x=Math.PI/2;sc.add(o);return [a[0],o]});
+function rings(){marks.forEach(function(m){var p=tiles[at(m[0])].position;m[1].position.set(p.x,.04,p.z)})}
+var info=document.createElement("div");info.style.cssText="font:13px/1.5 system-ui,sans-serif;margin-top:8px";
+info.innerHTML='<p>🔴 <b>Jagan: in check.</b> He draws the most arrows in our selection of attacks, and the YSRCP holds 11 of 175 Assembly seats.</p><p>🟢 <b>Pawan: gave up seats.</b> Jana Sena settled for 21 in 2024, down from 24, and won all of them. He called it a sacrifice for the alliance.</p><p>♔ <b>Checkmate: nobody.</b> The 2029 game is still on. These labels are editorial metaphors.</p>';
+box.after(info);
+var old=render;render=function(){old();sync();draw();rings()};
+var th=0,ph=.64,zoom=1,pts={},down=null,ray=new T.Raycaster(),v=new T.Vector2(),floor=new T.Plane(new T.Vector3(0,1,0),-.3),hit=new T.Vector3();
+function cast(e){var b=cv.getBoundingClientRect();v.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(v,cam)}
+function under(e){cast(e);var h=ray.intersectObjects(pick,true)[0];if(!h)return null;var o=h.object;while(!o.userData.sq)o=o.parent;return o.userData.sq}
+function gap(){var a=Object.keys(pts).map(function(i){return pts[i]});return a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}
+cv.onpointerdown=function(e){
+  cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  var id=under(e),k=id&&state[id]&&Object.keys(men).filter(function(k){return men[k].userData.sq===id})[0];
+  down={x:e.clientX,y:e.clientY,id:id,g:k&&men[k],moved:false};
+};
+cv.onpointermove=function(e){
+  var q=pts[e.pointerId];if(!q||!down)return;
+  var g0=gap(),dx=e.clientX-q.x,dy=e.clientY-q.y;pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>7)down.moved=true;
+  if(g0){zoom=Math.max(.45,Math.min(1.5,zoom*g0/gap()));down.g=null;down.moved=true}
+  else if(down.moved){
+    if(down.g){cast(e);if(ray.ray.intersectPlane(floor,hit))down.g.position.set(hit.x,.6,hit.z)}
+    else{th-=dx*.008;ph=Math.max(.08,Math.min(1.35,ph-dy*.006))}
+  }
+};
+cv.onpointerup=cv.onpointercancel=function(e){
+  delete pts[e.pointerId];var d=down;down=null;if(!d||e.type==="pointercancel")return;
+  if(d.moved&&d.g){var g=d.g;g.visible=false;var to=under(e);g.visible=true;if(to&&to!==d.id)moveTo(d.id,to)}
+  else if(!d.moved&&d.id)els[d.id].click();
+};
+cv.addEventListener("wheel",function(e){e.preventDefault();zoom=Math.max(.45,Math.min(1.5,zoom*(e.deltaY>0?1.08:.92)))},{passive:false});
+var views=document.createElement("div");views.className="tools";views.style.flexWrap="wrap";
+[["TDP side",0,.64],["YSRCP side",Math.PI,.64],["Top view",0,.08]].forEach(function(a){
+  var b=document.createElement("button");b.type="button";b.textContent=a[0];b.onclick=function(){th=a[1];ph=a[2];zoom=1};views.appendChild(b)});
+box.after(views);
+function size(){var w=box.clientWidth,h=box.clientHeight;R3.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener("resize",size);size();sync();
+reset();
+for(var k in men)men[k].position.copy(men[k].userData.to);
+/* ---- show layer ---- */
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,clock=performance.now();
+var look=new T.Vector3(),lookTo=new T.Vector3(),goal=null,idle=clock,intro=calm?0:1,show3=-1,next=0,ac=null,sound=false;
+var rimA=new T.PointLight(0xff3d9a,.7,22),rimB=new T.PointLight(0x3da5ff,.7,22);sc.add(rimA,rimB);
+var glow=tex(64,64,function(x){var g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,235,180,1)");g.addColorStop(1,"rgba(255,200,90,0)");x.fillStyle=g;x.fillRect(0,0,64,64)});
+function cloud(n,size,make){var a=new Float32Array(n*3);for(var i=0;i<n;i++)a.set(make(),i*3);var g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(a,3));var o=new T.Points(g,new T.PointsMaterial({size:size,map:glow,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));sc.add(o);return o}
+var dust=cloud(260,.13,function(){return [(Math.random()-.5)*16,Math.random()*7,(Math.random()-.5)*16]});
+var stars=cloud(500,.3,function(){var u=Math.random()*6.283,v=Math.acos(Math.random()*2-1),r=34+Math.random()*10;return [r*Math.sin(v)*Math.cos(u),r*Math.cos(v),r*Math.sin(v)*Math.sin(u)]});
+var beam=new T.Mesh(new T.CylinderGeometry(.08,.62,5,32,1,true),new T.MeshBasicMaterial({color:0xffe6a8,transparent:true,opacity:.16,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));beam.visible=false;sc.add(beam);
+var lamp=new T.SpotLight(0xfff0c8,0,14,.3,.6);sc.add(lamp,lamp.target);
+var waves=[];
+function wave(pos,color){var o=new T.Mesh(new T.RingGeometry(.3,.4,48),new T.MeshBasicMaterial({color:color,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));o.rotation.x=-Math.PI/2;o.position.set(pos.x,.03,pos.z);sc.add(o);waves.push(o)}
+function clack(f){if(!sound||!ac)return;var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type="triangle";o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.4,n+.12);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.17)}
+
+var hud=document.createElement("div");hud.className="hud";box.appendChild(hud);
+var card=document.createElement("div");card.className="card3d";box.appendChild(card);
+function btn(t,f){var x=document.createElement("button");x.type="button";x.textContent=t;x.onclick=f;hud.appendChild(x);return x}
+function stopShow(){if(show3<0)return;show3=-1;goal={th:th,ph:.64,zoom:1};lookTo.set(0,0,0);card.classList.remove("on");play.textContent="▶ Cinematic tour";sel=spot=null;render()}
+function step(){
+  show3++;if(show3>=TOUR.length){stopShow();return}
+  var k=TOUR[show3],p=pcs[k],id=at(k),pos=tiles[id].position,want=(pos.z<0?Math.PI:0)+(show3%2?-.45:.45);
+  want=th+Math.atan2(Math.sin(want-th),Math.cos(want-th));
+  goal={th:want,ph:.98,zoom:.5};lookTo.set(pos.x,.7,pos.z);sel=id;spot=p[1];render();show(p);
+  card.style.borderLeftColor=P[p[1]].c;card.innerHTML='<small style="color:'+P[p[1]].c+'">'+P[p[1]].n+' · '+p[4]+'</small><b>'+p[3]+'</b>'+p[5];card.classList.add("on");
+  next=performance.now()+5200;wave(pos,P[p[1]].c);clack(520);
+}
+var play=btn("▶ Cinematic tour",function(){if(show3>=0){stopShow();return}intro=0;play.textContent="■ Stop tour";step()});
+var snd=btn("🔇 Sound",function(){sound=!sound;if(sound){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();clack(440)}snd.textContent=sound?"🔊 Sound":"🔇 Sound"});
+if(box.requestFullscreen&&document.fullscreenEnabled){btn("⛶ Full screen",function(){if(document.fullscreenElement)document.exitFullscreen();else box.requestFullscreen()});document.addEventListener("fullscreenchange",function(){setTimeout(size,60)})}
+function touched(){idle=performance.now();intro=0;goal=null;stopShow();lookTo.set(0,0,0)}
+cv.addEventListener("pointerdown",touched);cv.addEventListener("wheel",touched);
+[views,tools,chips,wb].forEach(function(el){el.addEventListener("click",function(){idle=performance.now();intro=0;goal=null;stopShow();lookTo.set(0,0,0)},true)});
+
+var order=0;for(var k in men){var g=men[k];g.userData.drop=calm?0:.25+(order++)*.045;g.userData.seen=g.userData.to;g.userData.p=1}
+(function loop(now){
+  requestAnimationFrame(loop);
+  now=now||performance.now();var dt=Math.min(.05,Math.max(0,(now-clock)/1000));clock=now;var t=now/1000,ease=1-Math.pow(.004,dt);
+  if(show3>=0&&now>next)step();
+  if(goal){th+=(goal.th-th)*ease*.6;ph+=(goal.ph-ph)*ease*.6;zoom+=(goal.zoom-zoom)*ease*.6;if(show3<0&&Math.abs(goal.zoom-zoom)<.005)goal=null}
+  else if(!calm&&!war&&!down&&now-idle>9000)th+=dt*.09;
+  if(intro>0)intro=Math.max(0,intro-dt/2.8);
+  var e=intro*intro*intro,d=Math.max(14.8,17/cam.aspect)*(zoom+e*1.1),a=th-e*3.2,f=ph*(1-e*.7);
+  look.lerp(lookTo,ease);
+  cam.position.set(look.x+Math.sin(a)*Math.sin(f)*d,look.y+Math.cos(f)*d,look.z+Math.cos(a)*Math.sin(f)*d);cam.lookAt(look);
+  for(var k in men){var g=men[k],u=g.userData;if(down&&down.g===g&&down.moved){u.p=1;u.held=true;continue}
+    var to=u.to;
+    if(u.drop>-1){u.drop-=dt;var h=Math.max(0,u.drop+.55);if(u.drop>0){g.visible=false;g.position.set(to.x,9,to.z);continue}
+      g.visible=true;var q=Math.min(1,-u.drop/.55);g.position.set(to.x,9*(1-q*q),to.z);if(q>=1){u.drop=-2;wave(to,P[pcs[k][1]].c);clack(180+Math.random()*120)}continue}
+    if(u.seen!==to||u.held){u.seen=to;u.held=false;u.from=g.position.clone();u.p=0}
+    if(u.p<1){u.p=Math.min(1,u.p+dt/.65);var m=u.p*u.p*(3-2*u.p),far=Math.hypot(to.x-u.from.x,to.z-u.from.z);
+      g.position.set(u.from.x+(to.x-u.from.x)*m,u.from.y*(1-m)+Math.sin(Math.PI*u.p)*Math.min(2.2,.4+far*.3),u.from.z+(to.z-u.from.z)*m);
+      if(u.p===1){wave(to,P[pcs[k][1]].c);clack(260)}}
+    else g.position.set(to.x,sel===u.sq?.28+Math.sin(t*4)*.07:0,to.z);
+    g.rotation.y=sel===u.sq?g.rotation.y+dt*1.6:g.rotation.y*.9;
+  }
+  if(sel&&tiles[sel]&&state[sel]){var s0=tiles[sel].position;beam.visible=true;beam.position.set(s0.x,2.5,s0.z);beam.material.opacity=.13+Math.sin(t*3)*.03;lamp.position.set(s0.x,6,s0.z+1);lamp.target.position.set(s0.x,0,s0.z);lamp.intensity=1.6}else{beam.visible=false;lamp.intensity=0}
+  for(var i=waves.length-1;i>=0;i--){var w=waves[i];w.scale.multiplyScalar(1+dt*3.2);w.material.opacity-=dt*1.6;if(w.material.opacity<=0){sc.remove(w);w.geometry.dispose();w.material.dispose();waves.splice(i,1)}}
+  flows.forEach(function(x){x[0].position.copy(x[1].getPoint((t*.45+x[2])%1))});
+  marks.forEach(function(m,i){m[1].scale.setScalar(1+Math.sin(t*3.5+i*2)*.09)});
+  if(!calm){dust.rotation.y=t*.03;dust.position.y=Math.sin(t*.4)*.25;stars.rotation.y=t*.006}
+  rimA.position.set(Math.cos(t*.35)*7,2.5,Math.sin(t*.35)*7);rimB.position.set(-rimA.position.x,2.5,-rimA.position.z);
+  R3.render(sc,cam);
+})();
+})();
+</script>
+</body>
+</html>

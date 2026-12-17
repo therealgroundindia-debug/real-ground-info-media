@@ -254,6 +254,18 @@ async function loadBreakingStories() {
   breakingStrip.hidden = false;
 }
 
+function createPoliticalChessboardCard() {
+  const card = document.createElement("article");
+  card.className = "live-story-card";
+  card.innerHTML =
+    '<p class="story-category">INTERACTIVE FEATURE · ANDHRA PRADESH</p>' +
+    '<h3><a href="political-chessboard.html">The Political Chessboard: Andhra Pradesh 2029</a></h3>' +
+    '<p>Explore the political leaders, parties and public rivalries shaping the road to 2029 on an interactive 3D board.</p>' +
+    '<p class="article-card-meta">December 2026 · Editorial feature</p>' +
+    '<a class="read-link" href="political-chessboard.html">Open the interactive board →</a>';
+  return card;
+}
+
 async function loadArticleCollection(container, { featured = false, trending = false } = {}) {
   let query = supabase
     .from("articles")
@@ -267,16 +279,18 @@ async function loadArticleCollection(container, { featured = false, trending = f
   const { data, error } = await query;
   if (error) {
     console.error("Could not load published stories:", error.message);
-    renderStatus(container, translate("portal.loadingStories"), true);
+    if (featured) container.replaceChildren(createPoliticalChessboardCard());
+    else renderStatus(container, translate("portal.loadingStories"), true);
     return;
   }
   renderArticleCards(container, data, currentLanguage, translate("news.none"));
+  if (featured) container.prepend(createPoliticalChessboardCard());
 }
 
 async function loadPublishedStories() {
   if (!isSupabaseConfigured) {
     renderStatus(liveStoryGrid, translate("news.notConfigured"));
-    renderStatus(featuredStoryGrid, translate("news.notConfigured"));
+    featuredStoryGrid.replaceChildren(createPoliticalChessboardCard());
     renderStatus(trendingStoryGrid, translate("news.notConfigured"));
     return;
   }

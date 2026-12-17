@@ -18,7 +18,8 @@ export default defineConfig(({ mode }) => {
           admin: "admin.html",
           employees: "employees.html",
           story: "story.html",
-          browse: "browse.html"
+          browse: "browse.html",
+          politicalChessboard: "political-chessboard.html"
         }
       }
     }
